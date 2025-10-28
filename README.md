@@ -1,7 +1,8 @@
 # TIPS Project Website
 
 This repository hosts the static site for **TIPS: Turn-level Information-Potential Reward Shaping for Search-Augmented LLMs**.  
-The live deployment is served through GitHub Pages from the `/tips` route (the repository root simply redirects there).
+The live deployment is served through GitHub Pages from the `/tips` route (the repository root simply redirects there).  
+Supporting paper sources and figures live under `paper/`.
 
 # Website License
 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br />This work is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
