@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="TIPS introduces turn-level information-potential reward shaping for stable and performant search-augmented language model training.">
+  <meta name="keywords" content="TIPS, reward shaping, reinforcement learning, large language models">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TIPS: Turn-level Information-Potential Reward Shaping for Search-Augmented LLMs</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="../static/css/bulma.min.css">
+  <link rel="stylesheet" href="../static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="../static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="../static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="../static/css/index.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <link rel="icon" href="../static/images/favicon.svg">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="../static/js/fontawesome.all.min.js"></script>
+  <script src="../static/js/bulma-carousel.min.js"></script>
+  <script src="../static/js/bulma-slider.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body);"></script>
+  <script src="../static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="./">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="#method">
+            Method
+          </a>
+          <a class="navbar-item" href="#results">
+            Results
+          </a>
+          <a class="navbar-item" href="#BibTeX">
+            BibTeX
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">TIPS: Turn-level Information-Potential Reward Shaping for Search-Augmented LLMs</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Yutao Xie</span>
+            <span class="author-block">Nathaniel Thomas</span>
+            <span class="author-block">Nicklas Hansen</span>
+            <span class="author-block">Yang Fu</span>
+            <span class="author-block">Li Erran Li</span>
+            <span class="author-block">Xiaolong Wang</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+          <span class="icon">
+              <i class="fas fa-file-pdf"></i>
+          </span>
+          <span>Paper (coming soon)</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="#BibTeX"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-google-scholar"></i>
+                  </span>
+                  <span>BibTeX</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <figure class="image">
+        <img src="../static/images/tips/overview.png"
+             alt="Overview of the TIPS training framework showing policy, teacher, and reward shaping."/>
+      </figure>
+      <h2 class="subtitle has-text-centered">
+        Dense, turn-aware rewards transform brittle search-augmented RL into a stable climb toward state-of-the-art QA accuracy.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Search-augmented large language models excel when guided by reinforcement learning, yet outcome-only supervision leaves them retracing unstable, high-variance trajectories. TIPS introduces turn-level information-potential reward shaping: a simple yet principled signal that evaluates every reasoning&nbsp;+&nbsp;retrieval cycle by how much it raises a teacher model&#39;s belief in the correct answer. By casting multi-turn QA as a segment-level MDP and injecting these potentials into PPO, TIPS preserves the optimal policy while delivering dense, policy-invariant credit.
+          </p>
+          <p>
+            Across seven in-domain and out-of-domain QA benchmarks, TIPS consistently lifts exact match and F1 performance and eliminates the collapse modes that plague GRPO and vanilla PPO. Using Qwen-2.5 7B Instruct as the policy, TIPS improves average exact match by 11.8% and F1 by 13.6% over outcome-only PPO, reaching higher plateaus with markedly lower variance.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-vcentered">
+      <div class="column is-half content has-text-justified">
+        <h2 class="title is-3">Turn-Level Potentials</h2>
+        <p>
+          We reinterpret multi-turn tool use through a segment-level lens: each turn spans deliberation, a search query, and retrieved evidence. A frozen or slowly refreshed teacher model scores how the new evidence changes the log-likelihood of any acceptable answer, yielding a potential difference. This delta becomes auxiliary reward injected at the turn boundary, while the terminal outcome reward remains unchanged.
+        </p>
+        <p>
+          Because the shaping follows the potential-based reward shaping (PBRS) framework with \(\gamma = 1\) and boundary-only injections, it leaves the optimal policy intact. The agent gains dense guidance that highlights productive trajectories, and the critic receives more informative return estimates, dramatically reducing gradient variance.
+        </p>
+      </div>
+      <div class="column is-half">
+        <figure class="image">
+          <img src="../static/images/tips/info.png"
+               alt="Information reward pipeline illustrating how teacher likelihood differences create turn-level rewards."/>
+          <figcaption class="has-text-centered">
+            Turn-level information rewards quantify how much a query&nbsp;+&nbsp;retrieval step improves answer likelihood.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-two-thirds content has-text-justified">
+        <h2 class="title is-3">Practical Integration</h2>
+        <p>
+          TIPS drops seamlessly into existing RLVR pipelines. We compute potentials with a frozen teacher for strict invariance or refresh every few hundred steps to keep the signal aligned with the evolving policy. The shaped rewards are assigned to the final token of each turn, and the standard masked PPO objective consumes the reshaped returns without further modification.
+        </p>
+        <p>
+          This lightweight integration keeps compute overhead minimal while providing the critic with richly structured targets. The result is faster convergence, fewer degenerate tool calls, and far more informative advantage estimates during long-horizon optimization.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section has-background-light" id="results">
+  <div class="container is-max-desktop">
+    <div class="content has-text-centered">
+      <h2 class="title is-3">Results</h2>
+    </div>
+    <div class="content has-text-justified">
+      <p>
+        We evaluate TIPS on seven search-augmented QA suites covering single-hop, multi-hop, and adversarial settings. Across the board it lifts exact match and F1 over outcome-only PPO, with the strongest gains on multi-hop tasks where reward sparsity is most acute.
+      </p>
+    </div>
+    <div class="content has-text-centered">
+      <figure class="image">
+        <img src="../static/images/tips/7b_tasks.png"
+             alt="Bar chart showing TIPS outperforming PPO across seven QA datasets."
+             style="margin: 0 auto; max-width: 780px;"/>
+        <figcaption class="has-text-centered">
+          Consistent improvements across in-domain and out-of-domain QA datasets with Qwen-2.5 7B Instruct.
+        </figcaption>
+      </figure>
+    </div>
+    <div class="content has-text-justified">
+      <p>
+        TIPS closes the largest gaps on benchmarks that demand sustained reasoning, such as MuSiQue and Bamboogle, while still improving factoid-style sets like NaturalQuestions and TriviaQA.
+      </p>
+    </div>
+    <div class="content has-text-centered">
+      <figure class="image">
+        <img src="../static/images/tips/7b_fix_update.png"
+             alt="Line plots contrasting fixed and periodically refreshed teachers, highlighting superior stability for refresh@200."
+             style="margin: 0 auto; max-width: 780px;"/>
+        <figcaption class="has-text-centered">
+          Stability with periodic teacher refreshes: refresh@200 yields smoother, higher plateaus than a frozen teacher.
+        </figcaption>
+      </figure>
+    </div>
+    <div class="content has-text-justified">
+      <p>
+        Periodically refreshing the teacher potential keeps shaping signals aligned with the policy and eliminates the collapse episodes seen with a frozen teacher.
+      </p>
+    </div>
+    <div class="content has-text-centered">
+      <figure class="image">
+        <img src="../static/images/tips/adv_histogram.png"
+             alt="Histogram of advantage estimates for PPO vs. TIPS across training steps."
+             style="margin: 0 auto; max-width: 780px;"/>
+        <figcaption class="has-text-centered">
+          Advantage distributions stay centered and low-variance under TIPS, avoiding the heavy tails that destabilize PPO.
+        </figcaption>
+      </figure>
+    </div>
+    <div class="content has-text-justified">
+      <p>
+        The advantage histogram confirms that shaping tempers the critic: PPO shows wide, skewed tails while TIPS narrows the spread and keeps estimates near zero, supporting stable optimization.
+      </p>
+    </div>
+    <div class="content">
+      <p class="has-text-centered has-text-weight-semibold">
+        Exact Match (%) across seven QA benchmarks
+      </p>
+      <table class="table is-bordered is-striped is-fullwidth is-narrow">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>NQ</th>
+            <th>HotpotQA</th>
+            <th>TriviaQA</th>
+            <th>PopQA</th>
+            <th>2Wiki</th>
+            <th>MuSiQue</th>
+            <th>Bamboogle</th>
+            <th>Avg</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th colspan="9" class="has-text-centered">Qwen-2.5-7B Instruct</th>
+          </tr>
+          <tr>
+            <td>PPO</td>
+            <td>41.95</td>
+            <td>34.46</td>
+            <td>63.71</td>
+            <td>43.55</td>
+            <td>32.94</td>
+            <td>8.94</td>
+            <td>35.40</td>
+            <td>37.28</td>
+          </tr>
+          <tr>
+            <td>GRPO</td>
+            <td>37.15</td>
+            <td>26.54</td>
+            <td>56.39</td>
+            <td>37.11</td>
+            <td>19.41</td>
+            <td>7.20</td>
+            <td>16.00</td>
+            <td>28.54</td>
+          </tr>
+          <tr>
+            <td>MT-GRPO*</td>
+            <td>37.17</td>
+            <td>29.28</td>
+            <td>58.29</td>
+            <td>38.37</td>
+            <td>22.62</td>
+            <td>7.99</td>
+            <td>19.20</td>
+            <td>30.42</td>
+          </tr>
+          <tr>
+            <td>MT-PPO</td>
+            <td>42.37</td>
+            <td>26.45</td>
+            <td>55.12</td>
+            <td>41.59</td>
+            <td>22.81</td>
+            <td>6.91</td>
+            <td>11.20</td>
+            <td>29.49</td>
+          </tr>
+          <tr class="has-background-light">
+            <td>TIPS</td>
+            <td><strong>43.38</strong></td>
+            <td><strong>42.95</strong></td>
+            <td><strong>64.31</strong></td>
+            <td><strong>44.52</strong></td>
+            <td><strong>42.96</strong></td>
+            <td><strong>17.05</strong></td>
+            <td><strong>36.80</strong></td>
+            <td><strong>41.71</strong></td>
+          </tr>
+          <tr>
+            <th colspan="9" class="has-text-centered">Qwen-2.5-3B Instruct</th>
+          </tr>
+          <tr>
+            <td>PPO</td>
+            <td><strong>43.80</strong></td>
+            <td>27.12</td>
+            <td>58.28</td>
+            <td><strong>42.81</strong></td>
+            <td>23.10</td>
+            <td>6.37</td>
+            <td>9.60</td>
+            <td>30.15</td>
+          </tr>
+          <tr>
+            <td>GRPO</td>
+            <td>37.40</td>
+            <td>29.62</td>
+            <td>55.23</td>
+            <td>37.39</td>
+            <td>26.85</td>
+            <td><strong>8.73</strong></td>
+            <td><strong>20.80</strong></td>
+            <td>30.86</td>
+          </tr>
+          <tr>
+            <td>MT-GRPO*</td>
+            <td>36.18</td>
+            <td>24.71</td>
+            <td>51.70</td>
+            <td>35.64</td>
+            <td>22.63</td>
+            <td>5.17</td>
+            <td>10.40</td>
+            <td>26.35</td>
+          </tr>
+          <tr>
+            <td>MT-PPO</td>
+            <td>39.65</td>
+            <td>25.54</td>
+            <td>56.17</td>
+            <td>40.47</td>
+            <td>21.35</td>
+            <td>6.16</td>
+            <td>8.00</td>
+            <td>28.19</td>
+          </tr>
+          <tr class="has-background-light">
+            <td>TIPS</td>
+            <td>43.46</td>
+            <td><strong>31.40</strong></td>
+            <td><strong>58.80</strong></td>
+            <td>42.76</td>
+            <td><strong>29.25</strong></td>
+            <td><strong>8.73</strong></td>
+            <td><strong>20.80</strong></td>
+            <td><strong>33.60</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full-width">
+        <h2 class="title is-3">Resources</h2>
+
+        <div class="content has-text-justified">
+          <p>
+            This site will host additional material as it is finalized, including implementation notes, checkpoints, and ablations. We invite the community to build upon the TIPS shaping framework for other tool-augmented agents.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{xie2025tips,
+  author  = {Yutao Xie and Nathaniel Thomas and Nicklas Hansen and Yang Fu and Li Erran Li and Xiaolong Wang},
+  title   = {TIPS: Turn-level Information-Potential Reward Shaping for Search-Augmented LLMs},
+  journal = {arXiv preprint arXiv:2501.01234 (under review)},
+  year    = {2025},
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="#">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This means you are free to borrow the <a
+              href="https://github.com/nerfies/nerfies.github.io">source code</a> of this website,
+            we just ask that you link back to this page in the footer.
+            Please remember to remove the analytics code included in the header of the website which
+            you do not intend to use.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

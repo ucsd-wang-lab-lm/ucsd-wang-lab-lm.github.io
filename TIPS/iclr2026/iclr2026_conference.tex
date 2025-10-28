@@ -1,0 +1,1381 @@
+\documentclass{article}
+\usepackage{iclr2026_conference,times}
+\input{math_commands.tex}
+\usepackage[colorlinks]{hyperref}
+\hypersetup{
+ colorlinks=True,
+ linkcolor=nhorange,
+ citecolor=gray,
+ urlcolor=nhorange}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{colortbl}
+\usepackage{algorithm}
+\usepackage{xspace}
+
+\usepackage{array}
+\usepackage{pifont} % for \ding
+\usepackage[noend]{algorithmic}
+\usepackage[normalem]{ulem}
+\usepackage[format=plain,
+            labelfont=it,
+            labelsep=period]{caption}
+ \usepackage{multirow} 
+\usepackage{subcaption}
+\usepackage{adjustbox}
+\usepackage{booktabs}
+\usepackage{bbding}
+\usepackage{fancyvrb}
+\usepackage{xparse}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\usepackage{titletoc}
+\usepackage{listings}
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+
+% Theorem-like environments
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\definecolor{codegreen}{rgb}{0,0.5,0}
+\definecolor{codered}{rgb}{0.7,0.1,0.1}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{1,1,1}
+\lstdefinestyle{python}{
+    language=Python,
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codered}\textit,
+    keywordstyle=\bfseries\color{codegreen},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\scriptsize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=4pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=1,
+    fancyvrb=true
+}
+\lstset{style=python}
+\newenvironment{codesnippet}
+  { \VerbatimEnvironment%
+    \begin{Verbatim} }
+  { \end{Verbatim}  }
+
+% nh colors
+\definecolor{nhblue}{HTML}{28679E}
+\definecolor{nhgray}{HTML}{ABACAB}
+\definecolor{nhbrown}{HTML}{855637}
+\definecolor{nhorange}{HTML}{AD5724}
+\definecolor{nhburgundy}{HTML}{90285C}
+\definecolor{nhgreen}{HTML}{619028}
+\definecolor{nhpurple}{HTML}{9150BE}
+\definecolor{nhred}{HTML}{D62727}
+\definecolor{nhteal}{HTML}{66C2A4}
+\definecolor{gred}{rgb}{0.859,0.267,0.216}
+\definecolor{ggreen}{rgb}{0.059,0.616,0.345}
+\definecolor{gblue}{rgb}{0.259,0.522,0.957}
+\definecolor{gyellow}{rgb}{0.957,0.706,0}
+\definecolor{gpurple}{rgb}{0.565,0.173,0.894}
+\definecolor{cella}{rgb}{1.0, 0.92, 0.92}
+\newcommand{\colorcella}{\cellcolor{cella}}
+\newcommand{\nh}[1]{\textcolor{nhred}{\textbf{NH:} #1}}
+\newcommand{\yf}[1]{\textcolor{orange}{[yf: #1]}}
+\newcommand{\yt}[1]{\textcolor{brown}{[yt: #1]}}
+\makeatletter
+\newcommand*\onedot{\futurelet\@let@token\@onedot}
+\def\@onedot{\ifx\@let@token.\else.\null\fi\xspace}
+\makeatother
+\newcommand{\eg}{\emph{e.g}\onedot}
+\newcommand{\Eg}{\emph{E.g}\onedot}
+\newcommand{\ie}{\emph{i.e}\onedot}
+\newcommand{\Ie}{\emph{I.e}\onedot}
+\newcommand{\cf}{\emph{c.f}\onedot}
+\newcommand{\Cf}{\emph{C.f}\onedot}
+\newcommand{\etc}{\emph{etc}\onedot}
+% \newcommand{\vs}{\emph{vs}\onedot}
+\newcommand{\wrt}{w.r.t\onedot}
+\newcommand{\dof}{d.o.f\onedot}
+\newcommand{\etal}{\emph{et al}\onedot}
+
+% nh: i commented out all of this
+% \documentclass{article} % For LaTeX2e
+% \usepackage{iclr2026_conference,times}
+% \usepackage{multirow} 
+% %\documentclass[twocolumn]{article}
+% \usepackage{graphicx}
+% \usepackage{enumitem}
+% \usepackage{subcaption}  % 推荐用于子图布局
+% % Optional math commands from https://github.com/goodfeli/dlbook_notation.
+% \input{math_commands.tex}
+
+% \usepackage{hyperref}
+% \usepackage{url}
+% \usepackage{booktabs}    % for \toprule, \midrule, \bottomrule
+% \usepackage{multirow}    % for multirow in table
+% \usepackage{colortbl}    % for cell coloring (optional, if you want highlight best results)
+% \usepackage{xcolor}      % define colors
+
+% % Math basics
+% \usepackage{amsmath,amssymb,amsfonts}
+% \usepackage{amsthm}
+% \usepackage{mathtools} % for \coloneqq and nicer math tweaks
+
+% % References
+% \usepackage{hyperref}  % clickable refs
+% \usepackage[capitalise,nameinlink]{cleveref} % smart \cref
+
+% % (Optional but nice) formatting
+% \usepackage[margin=1in]{geometry}
+% \usepackage{microtype}
+
+% % Theorem-like environments
+% \newtheorem{theorem}{Theorem}
+% \newtheorem{lemma}{Lemma}
+% \newtheorem{proposition}{Proposition}
+% \theoremstyle{definition}
+% \newtheorem{definition}{Definition}
+% \theoremstyle{remark}
+% \newtheorem{remark}{Remark}
+% \graphicspath{{figs/}}
+% % Number equations by section (optional)
+% \numberwithin{equation}{section}
+
+% Optional: tidy operator names for clip/stopgrad if you prefer operators over \mathrm{}
+\DeclareMathOperator{\clip}{clip}
+\newcommand{\stopgrad}{\operatorname{stopgrad}}
+
+\title{TIPS: Turn-level Information-Potential \\ Reward Shaping for Search-Augmented LLMs}
+
+% Authors must not appear in the submitted version. They should be hidden
+% as long as the \iclrfinalcopy macro remains commented out below.
+% Non-anonymous submissions will be rejected without review.
+
+\author{}
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to \LaTeX{} to determine where to break
+% the lines. Using \AND forces a linebreak at that point. So, if \LaTeX{}
+% puts 3 of 4 authors names on the first line, and the last on the second
+% line, try using \AND instead of \And before the third author name.
+
+\newcommand{\fix}{\marginpar{FIX}}
+\newcommand{\new}{\marginpar{NEW}}
+
+%\iclrfinalcopy % Uncomment for camera-ready version, but NOT for submission.
+\begin{document}
+
+
+\maketitle
+% why use tools?
+% what are the challenges?
+% how does our method help?
+% add more context
+\begin{abstract}
+% Search-augmented large language models (LLMs) trained with reinforcement learning (RL) have achieved strong results on open-domain question answering (QA), but training remains brittle: rewards are sparse, credit assignment across reasoning and tool calls is difficult, and instability often arises in long-horizon optimization \citep{zeng_2025_mtgrpo}. 
+% We present \textbf{Turn-Level Information Potential Reward Shaping (TIPS)}, a simple framework that assigns dense, turn-level rewards to each reasoning + tool-call segment based on how much it increases the likelihood of the correct answer under a teacher model. By incorporating these signals through potential-based reward shaping, TIPS provides fine-grained yet policy-invariant guidance beyond outcome-only supervision. 
+% We evaluate TIPS in a search-augmented QA setting across seven in-domain and out-of-domain benchmarks, comparing against PPO/GRPO with outcome-only rewards and turn level rewards derived from the env. TIPS achieves consistently higher exact match and F1 scores—for example, on Qwen-2.5 7B, average EM improves by 11.8\% and F1 by 13.6\% relative to PPO—and substantially improves training stability. 
+% Our results show that turn-level information shaping provides an effective and general solution to sparse-reward credit assignment for multi-step LLM reasoning.
+
+Search-augmented large language models (LLMs) trained with reinforcement learning (RL) have achieved strong results on open-domain question answering (QA), but training still remains a significant challenge. The optimization is often unstable due to sparse rewards and difficult credit assignments across reasoning and tool calls. To address this, we introduce \textbf{Turn-Level Information Potential Reward Shaping (TIPS)}, a simple framework that assigns dense, turn-level rewards to each reasoning + tool-call segment based on the increased likelihood of the correct answer under a teacher model. By leveraging the potential-based reward shaping, TIPS offers fine-grained and policy-invariant guidance that overcomes the limitations of outcome-only optimization. Evaluated on seven QA benchmarks, TIPS consistently outperforms GRPO/PPO baselines and substantially improves training stability. For instance, with a Qwen-2.5-7B Instruct model, TIPS improves the average Exact Match score by 11.8\% and F1 by 13.6\% relative to PPO. Our results demonstrate that turn-level information-potential reward shaping provides an effective and general solution to sparse-reward credit assignment for multi-turn LLM reasoning.
+\end{abstract}
+
+
+
+% Challenges: unstable training, multi-turns with sparse rewards.
+% Turn-level rewards: continuous (from reference policy model)
+\section{Introduction}
+
+Large language models (LLMs) have recently shown remarkable improvements in reasoning when fine-tuned with Reinforcement Learning with Verifiable Rewards (RLVR) \citep{openai_o1_2024_pdf,deepseek_r1_2025_abs,lambert2024tulu3}. However, it is constrained by sparse, outcome-only rewards (\eg, an exact-match check at the end). This sparsity leads to high-variance learning and brittle credit assignment over long chains of reasoning and tool use \citep{rudder_2019,ng_harada_russell_1999,devlin_kudenko_2012_dynamic}. This problem is especially severe in open-domain question answering (QA) where a single correct/incorrect signal fails to indicate which intermediate retrievals or tool calls were helpful\citep{lightman_2023_prm,vrcli_2025,zeng_2025_mtgrpo}, thereby under-incentivizing effective multi-turn reasoning with tool use.
+
+To mitigate this, prior works have explored process supervision / process reward modeling (PRMs), which annotate or learn token- or step-level rewards to better guide intermediate reasoning trajectory \citep{lightman_2023_prm}. These methods can reduce variance, but require high-quality supervisory labels or heavyweight offline training of reward models \citep{math_shepherd}. In the tool use setting, recent methods such as MT-GRPO assign turn-level rewards based on environment feedback. However, it was only designed for one tool call, and when extended to multiple, it suffers instability issues similar to baselines (Table~\ref{tab:results_em}). 
+
+To mitigate this, we propose turn-level \emph{information-gain} credit. Concretely, we define each turn as a segment consisting of reasoning tokens, a tool invocation, and the tool’s output—mirroring the Thought–Action–Observation pattern in tool-use agents \citep{react_2022,webgpt_2021,toolformer_2023}. We then measure how much appending that turn increases a teacher model’s log-likelihood of the gold answer, and assign rewards in proportion. Useful turns that raise likelihood receive positive reward; irrelevant or distracting turns receive little or negative credit. This turns sparse correctness into denser, more discriminative feedback at the granularity of turns, without token-level labeling.
+
+We frame the interaction as a \emph{segment-level MDP} and show it is a form of potential-based reward shaping (PBRS), which preserves policy invariance under standard conditions \citep{ng_harada_russell_1999,devlin_kudenko_2012_dynamic,wiewiora_2011}. We integrate the shaped reward into PPO for direct optimization in standard RL workflows, and explore both frozen and periodically refreshed teachers. \citep{ppo_2017}. In our experiments, we also compare against multi-turn extensions of GRPO and PPO that rely on rule-based/verifiable rewards \citep{mtgrpo,su_2025_rlvr}, highlighting the differences between heuristic supervision and our information-based shaping.
+
+\begingroup
+% \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}  
+% \setlength{\floatsep}{6pt plus 2pt minus 2pt}    
+\setlength{\abovecaptionskip}{4pt}               
+% \setlength{\belowcaptionskip}{-2pt} 
+\begin{figure}[tp]
+\begin{center}
+%\framebox[4.0in]{$\;$}
+  \includegraphics[width=\linewidth]{figs/overview.pdf}
+\end{center}
+\vspace{-0.1in}
+\caption{\textbf{Overview of our training framework.} 
+The policy model interacts with the environment by conducting multi-turn conversations: 
+each turn consists of reasoning, issuing a query, and receiving search results, until a final answer is produced. 
+Two dense reward signals are then derived: 
+(\emph{i}) an \textbf{outcome reward}, obtained by verifying whether the final answer matches the ground truth; and 
+(\emph{ii}) an \textbf{information reward}, provided by a teacher model that measures the information gain each turn contributes toward the ground truth. 
+Both rewards are combined and optimized with PPO.}
+  \label{fig:overview}
+  \vspace{-0.1in}
+\end{figure}
+
+We demonstrate the effectiveness of TIPS across seven in-domain and out-of-domain QA benchmarks. Compared to strong PPO/GRPO baselines, TIPS yields consistent and significant gains. On Qwen-2.5-7B Instruct, it improves average exact match (EM, Appendix~\ref{em}) and F1 (Appendix~\ref{f1}) scores by over 10\% relative to PPO, with even larger margins over GRPO. Unlike PPO, which often drifts, or GRPO, which is prone to collapse, TIPS enables stable and steady learning, allowing models to reach a higher performance plateau with low variance. \emph{We are committed to releasing code for TIPS training and evaluation upon acceptance.} 
+\textbf{Our contributions can be summarized as follows:}
+\begin{enumerate}[leftmargin=1.25em,topsep=0pt]
+  \item We introduce \textbf{TIPS}, a reinforcement learning framework for multi-turn LLM agents that models trajectories as segment-level MDPs and assigns information-gain rewards to each turn.
+  \item We integrate this turn-level reward shaping into PPO using potential-based reward shaping, which preserves policy invariance and stabilizes long-horizon optimization.
+  \item We validate TIPS on search-augmented open-domain QA across 7 benchmarks, showing consistent gains: \eg, on Qwen-2.5-7B Instruct, average EM and F1 scores improve by 11.8\% and 13.6\%, respectively, compared to PPO, and we observe even larger gains over GRPO; the strongest improvements appear on multi-hop and out-of-domain benchmarks.
+  \item We analyze training dynamics and advantage distributions, and demonstrate that TIPS delivers more stable learning and allocates credit to effective reasoning and tool use while discouraging degenerate behavior.
+\end{enumerate}
+
+
+\section{Preliminaries}
+
+\paragraph{Problem formulation.}
+We consider an LLM-based search agent for open-domain QA.
+Given a dataset \(\mathcal{D} = \{(x_i, A_i\}\) of questions \(x_i\) and gold answers set \(A_i\), the agent must generate a response, which includes an answer \(A^{j}\), through multiple rounds of reasoning and retrieval.
+
+\paragraph{Token-level MDP.}
+We model the interaction as a finite-horizon Markov Decision Process (MDP) at the token level.
+At step \(t\), the state \(s_t\) consists of the prefix of all generated text so far including question, reasoning history and retrieved evidence. The action \(a_t\) is the next token sampled from the policy \(\pi_\theta(a_t \mid s_t)\).
+To transition to the next state, we either concatenate \(s_{t+1} = s_t \oplus a_t\),
+or if \(a_t\) triggers a retrieval, we append an observation \(O_k\), defining a boundary index \(b_k\).
+The episode terminates when an EOS token is emitted, yielding a final reward \(R_{\mathrm{final}}\) based on answer correctness. All other tokens are assigned reward 0.
+
+\paragraph{RLVR with a response mask.}
+We focus on PPO and GRPO, the most common on-policy RL baselines for LLMs.
+PPO trains \(\pi_\theta\) against its snapshot \(\pi_{\mathrm{old}}\) with clipped importance ratios
+\begin{equation}
+\rho_t(\theta) = \frac{\pi_\theta(a_t\mid s_t)}{\pi_{\mathrm{old}}(a_t\mid s_t)},
+\qquad
+\mathcal{L}_{\mathrm{clip}}(\theta) = \mathbb{E}_t\big[m_t \min(\rho_t(\theta)A_t,\;\mathrm{clip}(\rho_t(\theta),1-\varepsilon,1+\varepsilon)A_t)\big],
+\end{equation}
+where \(A_t = G_t - V_\phi(s_t)\), \(G_t = \sum_{k=t}^{T-1} \gamma^{k-t}\, r_{k}\), \(r_t\) is the per-token reward, and \(V_\phi\) is a learned value baseline.
+GRPO removes the critic by normalizing sequence-level rewards: given \(g\) rollouts with terminal rewards \(\{R^{(i)}\}\), compute mean \(\mu\) and stdev \(\sigma\), then set
+\(A^{(i)} = (R^{(i)} - \mu)/\sigma\).
+A binary mask \(m_t \in \{0,1\}\) excludes non-trainable tokens (e.g., prompts or tool outputs).
+
+
+
+\section{Method}
+
+
+\begin{wrapfigure}[22]{r}{0.6\textwidth}
+    \centering
+    \vspace{-0.4in}
+    \includegraphics[width=\linewidth]{figs/info.pdf}
+    \caption{\textbf{Turn-level information reward pipeline.} 
+    At each turn, retrieved evidence updates the answer likelihood, yielding a turn-level reward $\Delta_k$. These rewards are then injected at turn boundaries.}
+    \label{fig:info_pipeline}
+\end{wrapfigure}
+\paragraph{Overview.}
+RLVR for multi-turn reasoning is severely limited by sparse feedback \citep{zeng_2025_mtgrpo}. A single success or failure signal at the end of a long action sequence creates an intractable credit assignment problem, making it nearly impossible to determine which intermediate reasoning steps or tool calls were actually beneficial. To address this issue when training multi-turn QA agents, we propose \textbf{TIPS}. Instead of relying solely on final-answer rewards, we introduce a \emph{segment-level MDP view} where each retrieval turn forms a natural unit. At each turn, we compute how newly retrieved evidence improves the likelihood of acceptable answers under a teacher model, and inject this signal as a \emph{turn-level information reward}. To preserve the original objective, we implement this via potential-based reward shaping \citep{ng_harada_russell_1999}, which ensures policy invariance while providing denser guidance. Finally, these rewards are integrated back into the token-level PPO framework with response masking, enabling stable and effective training.
+
+\subsection{Segment-level MDP formulation}
+Since retrieval-augmented reasoning naturally unfolds in \emph{turns}, it is more convenient to analyze the process at the segment level rather than the token level. We thus build a \emph{segment-level view} on top of the token-level MDP, where each retrieval turn becomes a unit of reasoning and evidence acquisition. Concretely, let token-level states evolve as \(\{s_t\}_{t=0}^T\) with actions \(a_t \sim \pi_\theta(\cdot\mid s_t)\). Whenever a retrieval is completed, the environment appends an observation and defines a boundary index \(b_k\)—the last token index of a turn. The \(k\)th \emph{segment} (or turn) \(\tau_k\) is the sequence of tokens in the interval \((b_{k-1}, b_k]\), with a corresponding state \(S_{k} := s_{b_{k}}\). The induced policy is \(\Pi_\theta(\tau_k \mid S_{k-1}) = \prod_{t=b_{k-1}+1}^{b_k} \pi_\theta(a_t \mid s_t)\). Thus, the token process is partitioned into \(K\) turns, each serving as a unit for defining turn-level rewards. In our QA tasks, a turn corresponds to one cycle of \emph{reasoning, issuing a tool query, and receiving retrieved results}, as illustrated in Fig.~\ref{fig:overview} and Fig.~\ref{fig:info_pipeline}.
+
+
+
+\subsection{Turn-level information reward}
+
+Having established the segment-level view, we next define how to provide informative feedback at this granularity. Since each segment corresponds to a full reasoning–retrieval cycle, we evaluate its contribution by measuring whether the newly acquired evidence increases the likelihood of acceptable answers. Formally, let $\mathcal{A}=\{A^{(1)},\dots,A^{(M)}\}$ be the set of acceptable answers. The likelihood of a teacher model generating any acceptable answer, given a context \(S\), is
+\begin{equation}
+L(S; \mathcal A) = \log \sum_{m=1}^M p_\text{teach}(A^{(m)} \mid S).
+\end{equation}
+
+At turn $k$, comparing contexts before and after $O_k$ gives
+\begin{equation}
+\label{eq:delta}
+\Delta_k = L(S_{k};\mathcal{A}) - L(S_{k-1};\mathcal{A})
+= \operatorname{PMI}_{\text{teach}}(O_k \mid S_{k-1}; \mathcal A).
+\end{equation}
+which measures how new evidence increases the marginal likelihood of acceptable answers.
+
+
+\subsection{Segment-level PBRS and policy invariance}
+% S'_k -> S_k+1
+To ensure that turn-level information rewards do not alter the underlying objective, we interpret \(\Delta_k\) as \emph{potential-based reward shaping} (PBRS; \citealt{ng_harada_russell_1999}), which augments feedback while preserving policy invariance. Concretely, with a frozen or slowly updated teacher, we define the potential \(\Phi(s) := L(s; \mathcal A)\), and assign the shaping reward at turn \(k\) as
+\[
+I_k = \alpha\,[\Phi(S_k) - \Phi(S_{k-1})], \quad \alpha>0.
+\]
+
+\paragraph{Lemma (policy invariance).}
+Assume episodic returns with \(\gamma=1\), shaping only at boundaries, and \(\Phi(S_K')=0\).
+For any token step \(t \in [b_{k-1}, b_k)\),
+\begin{equation}
+G_t^{(R+I)} = G_t^{(R)} + \sum_{j=k}^{K} I_j
+= G_t^{(R)} - \alpha\,\Phi(S_{k-1}),
+\end{equation}
+which differs from \(G_t^{(R)}\) by a constant independent of the within-segment action sequence \(\tau_k\).
+Thus policy improvement under Monte Carlo estimation is unaffected. 
+We optionally refresh $\pi_{\text{teach}}$ every 200 steps (no gradients through $\Phi$). 
+Thus PBRS invariance holds \emph{within each refresh window}; across windows, returns differ by a constant shift, which we find empirically benign (see Fig.~\ref{fig:fix_update}). A full proof can be found in Appendix~\ref{proof}.
+
+\subsection{From segments back to tokens: integration with PPO}
+
+While shaping is naturally defined at the segment level, optimization is still carried out at the token level. We therefore map segment-level rewards back into the token-level PPO framework by reshaping the reward stream.
+We use a (optionally refreshed) $\pi_{\text{teach}}$ for shaping.
+Rewards are
+\begin{equation}
+r_t =
+\begin{cases}
+I_k, & t=b_k,\\
+R_{\mathrm{final}}, & t=T-1,\\
+0, & \text{otherwise},
+\end{cases}
+\quad
+\end{equation}
+Within a segment \(t\in(b_{k-1},b_k]\), returns reduce to
+$G_t = R_{\mathrm{final}} - \alpha\,\Phi(S_{k-1})$.
+We set advantages \(A_t = G_t - V_\phi(s_t)\) and value targets \(\hat V_t = G_t\).
+Finally, with \((A_t,\hat V_t,m_t)\), we apply the standard PPO objective, with the only change being the reshaped reward stream.
+
+\section{Experiments}
+
+In our experiments, we seek to answer the following questions:
+\begin{itemize}[leftmargin=1.5em,topsep=0pt]
+  \itemsep0em
+  \item \textbf{(Q1) Performance \& stability.} Can TIPS train multi-turn QA agents that outperform outcome-only PPO/GRPO across in-domain and OOD tasks \emph{and} remain stable (lower collapse rate, smoother/higher plateaus, reduced across-seed variance)?
+  \item \textbf{(Q2) Learning signal design.} Does turn-level information reward improve credit assignment compared with sparse final-answer rewards and rule/rubric baselines? How do token-level advantage distributions differ under TIPS vs.\ PPO?
+  \item \textbf{(Q3) Analysis \& ablations.} How do shaping scale $\alpha$ and teacher freshness (frozen vs.\ periodic refresh) affect stability and final EM/F1? What are the comparative effects of dense-reward choices (rule-based, rubric/LLM-judge, information gain)?
+\end{itemize}
+\paragraph{Experimental Setup.}
+Based on Search-R1's setup, we conduct experiments with two model sizes: \textbf{Qwen-2.5-3B Instruct} and \textbf{Qwen-2.5-7B Instruct} \citep{search-r1,qwen25}. For retrieval, we use the E5 model~\citep{e5_model} over the 2018 Wikipedia dump~\citep{wikipedia}, retrieving $3$ passages per turn, and train on the merged NQ and HotpotQA training splits.  
+We evaluate both in-domain and out-of-domain performance on seven QA benchmarks: NQ, TriviaQA, PopQA, 2WikiMultiHopQA, MuSiQue, HotpotQA, and Bamboogle \citep{kwiatkowski2019natural,joshi2017triviaqa,mallen2023popqa,ho2020_2wikimultihopqa,trivedi2022musique,yang2018hotpotqa,press2023bamboogle}. For all evaluations, we report Exact Match (EM) and F1 scores\citep{search-r1,rsearch}.  
+Unless specified, we use the following hyperparameters across all methods: PPO with GAE ($\lambda{=}1$, $\gamma{=}1$), KL penalty weight $\beta{=}0.001$, clip ratio $\varepsilon{=}0.2$, batch size $=256$, context length $=4096$, and maximum retrieval turns $=4$. Training runs for 500 steps, or until a performance collapse to 0, on $8\times$H200 GPUs with FSDP and gradient checkpointing. Full hyperparameters of both training and search engine server setup are described in Appendix~\ref{hyperparams}. \textit{We are committed to releasing code upon acceptance.}
+
+\paragraph{Baselines.}
+\begin{wrapfigure}[15]{r}{0.45\textwidth}
+  \vspace*{-0.05in}
+  \centering
+  \includegraphics[width=\linewidth]{figs/qwen7b_rwc.pdf}
+  \vspace{-0.2in}
+  \caption{\textbf{EM accuracy on the training set.} TIPS converges to a high accuracy; PPO drifts late; GRPO collapses.}
+  \label{fig:train_em}
+\end{wrapfigure}
+We compare against four related reinforcement learning baselines.  
+\textbf{PPO} (Proximal Policy Optimization): Our base method with outcome-only supervision. Policy and value learning rates are $1\times10^{-6}$ and $1\times10^{-5}$, respectively.  
+\textbf{GRPO} (Group Relative Policy Optimization): We follow the public implementation with group size 5 and learning rate $5\times10^{-7}$. To ensure stability, we apply gradient clipping at $1\times10^{-4}$, which mitigates much of the collapse observed in reproducing Search-R1. \textbf{MT-GRPO*} and \textbf{MT-PPO}: Multi-turn extensions of GRPO and PPO for multi-hop QA. MT-GRPO* propagates stepwise normalization across multiple tool calls, while MT-PPO applies environment feedback at turn level. Both variants are tested with two rule-based rewards: (\emph{i}) tool-correctness only, and (\emph{ii}) correctness plus answer appearance in retrieved passages. In our main tables, we report the stronger variant for each model size: tool-only for 7B (answer-based often collapsed) and answer-aware for 3B. Detailed implementations are in Appendix~\ref{mtgrpoe}.  
+
+\subsection{Main results}
+% ===================== EM TABLE =====================
+% ===================== EM TABLE (slightly narrower) =====================
+\begingroup
+\setlength{\tabcolsep}{5pt}        % default ~6pt
+\renewcommand{\arraystretch}{0.99} % slight row squeeze
+\small                              % slightly smaller font
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Exact Match (EM) for 7B and 3B models.} In-domain: \{NQ, HotpotQA\}. Out-of-domain: \{TriviaQA, PopQA, 2Wiki, MuSiQue, Bamboogle\}. The last column is the average over all 7 tasks.}
+\label{tab:results_em}
+\begin{tabular}{l|cc|ccccc|c}  % remove outer padding with @{}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{2}{c|}{In-domain} & \multicolumn{5}{c|}{Out-of-domain} & \multirow{2}{*}{Avg} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+& NQ & HotpotQA & TriviaQA & PopQA & 2Wiki & MuSiQue & Bamboogle & \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-7B Instruct}} \\
+\midrule
+PPO     & 41.95 & 34.46 & 63.71 & 43.55 & 32.94 &  8.94 & 35.40 & 37.28 \\
+GRPO    & 37.15 & 26.54 & 56.39 & 37.11 & 19.41 &  7.20 & 16.00 & 28.54 \\
+MT-GRPO* & 37.17 & 29.28 & 58.29 & 38.37 & 22.62 &  7.99 & 19.20 & 30.42 \\
+MT-PPO  & 42.37 & 26.45 & 55.12 & 41.59 & 22.81 &  6.91 & 11.20 & 29.49 \\ \midrule
+TIPS    & \textbf{43.38} & \textbf{42.95} & \textbf{64.31} & \textbf{44.52} & \textbf{42.96} & \textbf{17.05} & \textbf{36.80} & \textbf{41.71} \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-3B Instruct}} \\
+\midrule
+PPO     & \textbf{43.80} & 27.12 & 58.28 & \textbf{42.81} & 23.10 &  6.37 &  9.60 & 30.15 \\
+GRPO    & 37.40 & 29.62 & 55.23 & 37.39 & 26.85 &  \textbf{8.73} & \textbf{20.80} & 30.86 \\
+MT-GRPO* & 36.18 & 24.71 & 51.70 & 35.64 & 22.63 & 5.17 & 10.40 & 26.35 \\
+MT-PPO  & 39.65 & 25.54 & 56.17 & 40.47 & 21.35 &  6.16 &  8.00 & 28.19 \\ \midrule
+TIPS    & 43.46 & \textbf{31.40} & \textbf{58.80} & 42.76 & \textbf{29.25} & \textbf{8.73} &\textbf{ 20.80} & \textbf{33.60} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\endgroup
+
+% ===================== F1 TABLE (re-partitioned) =====================
+% ===================== F1 TABLE (slightly narrower) =====================
+\begingroup
+\setlength{\tabcolsep}{5pt}        % default ~6pt
+\renewcommand{\arraystretch}{0.99} % slight row squeeze
+\small                              % slightly smaller font
+\begin{table*}[t]
+\centering
+\caption{\textbf{F1 for 7B and 3B models.} In-domain: \{NQ, HotpotQA\}. Out-of-domain: \{TriviaQA, PopQA, 2Wiki, MuSiQue, Bamboogle\}. The last column is the average over all 7 tasks.}
+\label{tab:results_f1}
+\begin{tabular}{l|cc|ccccc|c}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{2}{c|}{In-domain} & \multicolumn{5}{c|}{Out-of-domain} & \multirow{2}{*}{Avg} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+& NQ & HotpotQA & TriviaQA & PopQA & 2Wiki & MuSiQue & Bamboogle & \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-7B Instruct}} \\
+\midrule
+PPO     & 50.53 & 44.65 & 70.88 & 47.62 & 38.70 & 17.79 & 45.33 & 45.07 \\
+GRPO    & 47.85 & 35.29 & 63.58 & 42.51 & 24.15 & 12.12 & 22.93 & 35.49 \\
+MT-GRPO* & 48.10 & 38.36 & 66.05 & 44.11 & 27.94 & 14.29 & 28.25 & 38.16 \\
+MT-PPO  & 50.60 & 35.29 & 62.08 & 46.45 & 28.56 & 12.13 & 20.87 & 36.57 \\ \midrule
+TIPS    & \textbf{53.22} & \textbf{54.66} & \textbf{72.17} & \textbf{49.26} & \textbf{50.64} & \textbf{26.58} & \textbf{52.16} & \textbf{51.24} \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-3B Instruct}} \\
+\midrule
+PPO     & 51.71 & 36.47 & 65.75 & 46.81 & 28.73 & 12.65 & 19.12 & 37.32 \\
+GRPO    & 47.40 & 39.51 & 63.30 & 43.00 & 33.36 & 14.81 & 28.45 & 38.55 \\
+MT-GRPO* & 45.77 & 33.10 & 59.51 & 40.40 & 28.13 & 10.68 & 15.90 & 33.64 \\
+MT-PPO  & 47.75 & 34.15 & 62.85 & 44.83 & 26.10 & 11.05 & 14.00 & 34.39 \\ \midrule
+TIPS    & \textbf{51.77} & \textbf{41.47} & \textbf{66.43} & \textbf{47.43} & \textbf{35.10} & \textbf{15.85} & \textbf{29.82} & \textbf{41.12} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\endgroup
+
+From Tables~\ref{tab:results_em} and \ref{tab:results_f1}, we find that \textbf{TIPS consistently outperforms all baselines}, with clear advantages over PPO and GRPO across both in-domain and out-of-domain settings. The largest margins appear on multi-hop out-of-domain tasks such as 2Wiki, MuSiQue, and Bamboogle, where outcome-only methods struggle. At the 3B scale, improvements are more modest and in some cases PPO performs competitively, whereas at the 7B scale TIPS shows a pronounced advantage.
+
+For the MT baselines, we tested two rule-based reward variants (tool-correctness vs.\ answer-aware) and observed instability: on 7B models the answer-aware variant often collapsed, while on 3B models the tool-only variant underperformed. As a result, we report the stronger variant for each case in the tables. Overall, MT-GRPO* improves over GRPO by enabling multi-tool credit assignment, but both MT baselines still lag significantly behind TIPS. Combined with the training curves in Fig.~\ref{fig:train_em}, these comparisons highlight that TIPS not only achieves higher accuracy but also more stable optimization, avoiding the collapse of GRPO and the stagnation of PPO.
+
+\noindent \textbf{Training dynamics.}
+As illustrated in Fig.~\ref{fig:train_em}, TIPS climbs steadily to an EM plateau of approximately 0.55-0.60  with low variance. In contrast, GRPO suffers a performance collapse around steps 320–350 and fails to recover, while PPO stagnates after 400 steps, never reaching the performance level of TIPS. 
+
+\subsection{Analysis}
+
+\paragraph{Task-wise validation curves}
+
+In Fig.~\ref{fig:train_dyn}, we plot EM curves of TIPS and PPO for Qwen2.5-7B across all benchmarks. 
+Benchmarks are grouped into General QA (NQ, TriviaQA, PopQA) and Multi-hop QA (HotpotQA, 2Wiki, MuSiQue, Bamboogle), with the top-right panel showing the average across all seven. 
+Results are computed on a held-out validation set of 6,000 samples with the same benchmark distribution as full evaluation.  
+Across tasks, TIPS rises smoothly and quickly stabilizes, whereas PPO exhibits drift—most severe on multi-hop QA with mid-training degradation and only partial recovery. 
+On general QA tasks the drift is milder but PPO still converges below TIPS. 
+These dynamics align with Tables~\ref{tab:results_em}–\ref{tab:results_f1}, where the largest margins appear on multi-hop/OOD datasets. 
+Overall, TIPS delivers higher final EM and more reliable optimization by preventing PPO’s late-stage collapse.
+\begingroup
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}  
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}    
+\setlength{\abovecaptionskip}{4pt}               
+\setlength{\belowcaptionskip}{-2pt} 
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figs/ppo_vs_tips_all_tasks.pdf}
+\caption{\textbf{Training dynamics of PPO vs.\ TIPS.} 
+Blue curves denote PPO and orange curves denote TIPS with teacher refresh every 200 steps. 
+Overall, TIPS climbs steadily to higher and more stable plateaus, while PPO often suffers mid-training drift or collapse, especially on multi-hop datasets.}
+  \label{fig:train_dyn}
+\end{figure}
+\paragraph{Study of Advantage Distributions}
+To further investigate contributors to TIPS' stability, we collect all unmasked token-level advantages from final checkpoints. 
+In Fig.~\ref{fig:adv_dist}, TIPS yields a clean bimodal distribution with concentrated positive mass, 
+while PPO shows fat-tailed positives and dense mass near zero, indicating instability and drift into poor policy space. 
+This provides a mechanistic explanation for why \textbf{TIPS suppresses late-stage drift and collapse}, 
+stabilizing the training trajectory observed in Fig.~\ref{fig:train_dyn}.
+
+\begingroup
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}  
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}    
+\setlength{\abovecaptionskip}{4pt}               
+\setlength{\belowcaptionskip}{-2pt}               
+
+\begin{figure}[t]
+  \centering
+  \begin{minipage}{0.48\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figs/adv_hist_steps451_458.pdf}
+    \caption{\textbf{Distribution of token-level advantages.} 
+    Aggregated advantages at final checkpoints. 
+    TIPS yields a clean bimodal distribution with concentrated positive mass, 
+    while PPO shows heavy tails and dense near-zero mass.}
+    \label{fig:adv_dist}
+  \end{minipage}\hfill
+  \begin{minipage}{0.48\linewidth}
+    \centering
+\captionof{table}{
+\textbf{Ablations on dense credit sources.} Results are averaged over all tasks. 
+MT-GRPO details are in Appendix~\ref{mtgrpoe}; the LLM-as-judge variant in Appendix~\ref{llm_judge}; 
+MT-PPO uses the same reward design as MT-GRPO; and the history-max information gain variant in Appendix~\ref{tipshmax}.
+}
+    \resizebox{\linewidth}{!}{%
+
+    \begin{tabular}{lcc}
+      \toprule
+      \textbf{Method} & \textbf{EM} & \textbf{F1} \\
+      \midrule
+      \multicolumn{3}{c}{\textbf{GRPO family}} \\
+      \midrule
+      Outcome-only & 28.54 & 35.49 \\
+      Rule-based turn-level (MT-GRPO) & 30.42 & 38.16 \\
+      Rubric-based turn-level (LLM judge) & 28.23 & 35.54 \\
+      \midrule
+      \multicolumn{3}{c}{\textbf{PPO family}} \\
+      \midrule
+      Outcome-only & 37.28 & 45.07 \\
+      Rule-based turn-level (MT-PPO) & 29.49 & 36.57 \\
+      Turn-level information gain & 40.93 & 49.49 \\
+      History-max info gain & 35.20 & 43.09 \\
+      \bottomrule
+    \end{tabular}}
+    
+    \label{tab:reward-7b}
+  \end{minipage}
+\end{figure}
+
+% In in failed rollouts, such as the one shown in Figure \ref{fig:adv_fail}, we see that TIPS assigns credit more sensibly compared to the baseline, with cogent reasoning receiving positive advantage, and nonsense reasoning receiving negative advantage.
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\linewidth]{figs/variance_garbage.png} % or trim/crop:
+%   % \includegraphics[width=\linewidth,trim=0 10 0 0,clip]{architecture.pdf}
+%   \caption{The value network trained with outcome rewards (left) exhibits higher variance on this failed rollout compared to TIPS}
+%   \label{fig:arch}
+% \end{figure}
+
+% \begin{figure}[t]
+%   \centering
+%   \includegraphics[width=\linewidth]{figs/heatmap_tool_call.png} % or trim/crop:
+%   % \includegraphics[width=\linewidth,trim=0 10 0 0,clip]{architecture.pdf}
+%   \caption{TIPS critic rewards correct reasoning and tool calls more consistently than outcome reward critic}
+%   \label{fig:arch}
+% \end{figure}
+\subsection{Ablations}
+\paragraph{Ablation on shaping scale \(\alpha\).}
+We sweep \(\alpha \in \{2\times10^{-3},\,2\times10^{-2},\,2\times10^{-1}\}\) and track average EM/F1 during training (Fig.~\ref{fig:coeff-combined}). 
+On 7B, \(\alpha{=}2\times10^{-2}\) yields the best plateau; too-small values collapse, while overly large ones underperform due to over-regularization. 
+On 3B, a weaker signal (\(\alpha{=}2\times10^{-3}\)) works best, while stronger shaping collapses. 
+In practice, we recommend sweeping $\{2\times10^{-2},\,2\times10^{-1}\}$ for large models and using smaller $\alpha$ for smaller ones.
+
+\begin{figure}[t]
+  \centering
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{minipage}{\linewidth}
+      \begin{subfigure}{0.495\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/7b_coeff.pdf}
+        \caption{7B models}
+        \label{fig:coeff-7b}
+      \end{subfigure}\hfill
+      \begin{subfigure}{0.495\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figs/3b_coeff.pdf}
+        \caption{3B models}
+        \label{fig:coeff-3b}
+      \end{subfigure}
+    \end{minipage}
+  \end{adjustbox}
+\caption{\textbf{Ablation on shaping coefficient $\alpha$ for 7B and 3B models.} 
+Each panel reports average F1 (left) and EM (right) across all benchmarks during training. 
+We compare three settings of $\alpha$: $2\times 10^{-2}$, $2\times 10^{-1}$, and $2\times 10^{-3}$. 
+For 7B (left group), overly small or large $\alpha$ leads to collapse or underperformance, while a moderate $\alpha$ gives stable gains. 
+For 3B (right group), smaller $\alpha$ values perform best, suggesting that larger models can tolerate stronger shaping while smaller models benefit from weaker signals.}
+  \label{fig:coeff-combined}
+\end{figure}
+The optimal \(\alpha\) is model-size dependent: 7B prefers \(\alpha{=}2\times10^{-2}\); 3B benefits from a slightly weaker signal, with \(\alpha{=}2\times10^{-3}\) modestly outperforming the default without instability, whereas \(2\times10^{-1}\) collapses. Unless noted otherwise, we set \(\alpha{=}2\times10^{-2}\) by default and recommend a short sweep over \(\{2\times10^{-2},\,2\times10^{-1}\}\) when changing model size.
+
+
+\paragraph{Different dense reward choices.} 
+
+
+\begin{wrapfigure}[24]{r}{0.45\textwidth}
+  \vspace*{-0.2in}
+  \centering
+  \begin{adjustbox}{max width=\linewidth}
+    \begin{minipage}{\linewidth}
+
+      \begin{subfigure}{\linewidth}
+        \includegraphics[width=\linewidth]{figs/7b_fix_update.pdf}
+        \subcaption{7B models}
+        \label{fig:fix_update:a}
+      \end{subfigure}
+
+      \vspace{0.4em}
+
+      \begin{subfigure}{\linewidth}
+        \includegraphics[width=\linewidth]{figs/3b_fix_update.pdf}
+        \subcaption{3B models}
+        \label{fig:fix_update:b}
+      \end{subfigure}
+
+    \end{minipage}
+  \end{adjustbox}
+  \caption{\textbf{Fixed vs. updated teacher.} Updating every 200 steps improves stability.}
+  \label{fig:fix_update}
+\end{wrapfigure}
+
+Table~\ref{tab:reward-7b} compares different dense reward signals. 
+Outcome-only rewards are stronger under PPO than GRPO, reflecting the advantage of value-based credit assignment. 
+Within GRPO, rule-based turn-level shaping brings minor gains, while rubric-based supervision from an auxiliary LLM judge adds little—likely due to noisy signals from heuristic or surface-form matching, or prompt drift. 
+This mirrors our MT-setting findings, where the answer-aware variant often destabilized 7B training.  
+
+For PPO, our turn-level information gain consistently outperforms outcome-only supervision, while history-max gating weakens results by discarding informative negative deltas. 
+Overall, information-gain shaping emerges as the most effective and robust dense reward across settings.
+
+We compare two ways of defining the shaping potential \(\Phi\): a \emph{Fixed} teacher kept frozen throughout training (thus satisfying PBRS exactly), and a \texttt{refresh@200} teacher that is refreshed every 200 steps with the latest agent parameters (no gradients through \(\Phi\), so PBRS still holds between refreshes). 
+
+
+\paragraph{Fixed vs.\ periodically updated teacher.}
+We experiment with two definitions of the shaping potential \(\Phi\): a \emph{Fixed} teacher kept frozen throughout training (satisfying PBRS exactly), and an \texttt{refresh@200} teacher refreshed every 200 steps with the latest agent parameters (gradients stopped through \(\Phi\), so PBRS still holds between refreshes). 
+A frozen teacher guarantees invariance but gradually drifts from the evolving policy, yielding weak or misleading shaping, whereas periodic refreshes restore alignment and stabilize credit signals. 
+Empirically (Fig.~\ref{fig:fix_update}), \texttt{refresh@200} achieves consistently higher and smoother plateaus on both EM and F1: on 7B it avoids the mid/late-training dips of a stale potential, and on 3B the gap is even larger, with the fixed teacher collapsing near the end of training. 
+These results indicate that slow refreshes (e.g., every 200–500 steps) provide a practical compromise between strict invariance and freshness, preserving stability while keeping the shaping signal informative.
+
+
+% \begin{wrapfigure}[22]{r}{0.42\textwidth}  % <-- width of the wrapped box
+%   \vspace{-0.6\baselineskip}               % nudge up to align with surrounding text
+%   \centering
+%   \begin{adjustbox}{max width=\linewidth}   % auto scale down if needed
+%     \begin{minipage}{\linewidth}
+%       \includegraphics[width=\linewidth]{figs/7b_fix_update.png}\\begin{equation}-1pt]
+%       \includegraphics[width=\linewidth]{figs/3b_fix_update.png}
+%     \end{minipage}
+%   \end{adjustbox}
+%   \vspace{-0.6\baselineskip}               % tighten bottom gap
+%   \caption{Fix vs.\ Update models: 7B (top) and 3B (bottom).}
+%   \label{fig:fixupdate-wrap}
+% \end{wrapfigure}
+
+
+
+
+
+% preamble:
+% \usepackage{wrapfig}
+% \usepackage{adjustbox}
+\section{Related Work}
+\paragraph{RL for LLM reasoning and credit assignment.}
+Outcome-supervised RLHF and PPO variants have been central to aligning LLMs and improving reasoning \citep{ouyang_2022,ziegler_2019,ppo_2017}. Group Relative Policy Optimization (GRPO) offers a memory-efficient PPO variant widely used in math/logic post-training \citep{deepseekmath_2024}. More recently, large-scale RL recipes emphasizing long-horizon reasoning (often with process supervision or outcome checks) delivered substantial gains over SFT-only training in math, coding, and science QA \citep{openai_o1_2024_systemcard,openai_o1_2024_blog,deepseek_r1_2025_abs}. However, outcome-only signals suffer from severe \emph{credit-assignment} issues: delayed rewards obscure which intermediate steps or segments contributed to success \citep{rudder_2019}. Classical potential-based shaping (PBRS) preserves optimality guarantees while speeding learning \citep{ng_harada_russell_1999,devlin_kudenko_2012_dynamic,wiewiora_2011,gao_toni_2015}, and counterfactual approaches such as difference rewards or COMA improve variance by subtracting leave-one-out baselines \citep{wolpert_tumer_1999,agogino_tumer_2005,coma_2017}. Parallel efforts in the LLM domain redistribute sparse sequence rewards into denser, token- or step-level signals, via process-supervised reward models \citep{lightman_2023_prm,math_shepherd} (TODO: move to another sentence) or likelihood-improvement style objectives (e.g., VR-CLI) \citep{vrcli_2025}. Our method is a text-domain analogue: we compute a segment-conditional leave-one-out increment on the gold answer log-likelihood, inheriting variance-reduction and “marginal contribution” intuitions \citep{williams_1992_reinforce}, while avoiding costly manual step labels.
+
+\paragraph{RL with tools for QA reasoning.}
+External tools such as retrieval, search, calculators, and code interpreters consistently improve QA by providing missing evidence or exact computation \citep{pal_2022,chen_2022_pot,toolformer_2023}. Prompting frameworks like Self-Ask and ReAct interleave reasoning with tool calls \citep{press_2022_selfask,react_2022}, while browser-based agents showed early QA gains via RLHF \citep{webgpt_2021}. Recent RL-with-tools work emphasizes denser credit assignment for tool steps; for instance, MT-GRPO improves reliability of multi-turn tool execution \citep{zeng_2025_mtgrpo}, though restricted to a single tool type. Our shaping mechanism generalizes to multiple tool segments and assigns reward proportional to their actual marginal contribution to the gold answer likelihood.
+
+\paragraph{LLM-as-a-judge.}
+An alternative line of work trains or prompts LLMs as evaluators for open-ended tasks, spanning prompt-based judges (e.g., G-Eval) \citep{liu_2023_geval}, community arenas (MT-Bench, Chatbot Arena) \citep{zheng_2023_mtbench}, rubric-tuned/open judges (Prometheus; JudgeLM) \citep{kim_2024_prometheus2,zhu_2023_judgelm}, and AI-feedback pipelines (RLAIF) \citep{lee_2023_rlaif}. More recent verifier-style approaches co-train generators with learned verifiers or generative reward models (Generative Verifiers, RL Tango, RLVR) \citep{zhang_2024_genrm,zha_2025_tango,su_2025_rlvr}. In contrast, our approach does not rely on subjective judge outputs: instead, a reference LM provides verifiable, likelihood-based segment-conditional increments toward the gold answer, yielding counterfactual credit without additional labeling.
+
+
+\section{Conclusions}
+
+We addressed brittle optimization in search-augmented RL for QA with \textbf{TIPS}, a turn-level information shaping method grounded in a segment-level MDP. The potential is the teacher log-likelihood of acceptable answers, and shaping at turn boundaries provides dense credit while preserving the objective under PBRS. We integrate this into token-level PPO with response masking and KL control. On seven benchmarks and two model sizes, TIPS improves EM and F1 over PPO and GRPO and trains more stably, with largest gains on multi-hop and out-of-domain tasks. TIPS has two limits: each tool call requires two teacher passes per rollout, and it is currently tied to PPO. Future work will test quicker refreshes, explore using the policy as teacher, and study transfer to reasoning-heavy domains such as programming and math. If successful, TIPS could become a general mechanism for long-horizon credit assignment in LLM agents beyond web search.
+
+\clearpage
+\section*{Statements}
+\paragraph{Details of LLM use.}
+We used large language models for three purposes: (i) to aid and polish writing, and (ii) to support retrieval and discovery of related work, and (iii) for code generation. For writing assistance, the authors drafted the text and used model suggestions to improve clarity, grammar, and flow. All text was reviewed and edited by the authors; the models did not originate technical ideas, methods, results, or claims. For retrieval and discovery, we used LLM-assisted search and summarization to surface potentially relevant literature; inclusion decisions and all citations were verified by the authors through manual reading. We used the Cursor IDE, which supports LLM-based auto-complete and code generation during development. No experimental design or data analysis was produced by LLMs.
+
+\paragraph{A statement on reproducibility.}
+Reproducibility is a priority. \emph{We are committed to releasing code for TIPS training and evaluation upon acceptance.} We provide exact training/evaluation configs for reproducing experiments; all materials are consolidated in the appendices. Specifically, implementation and hyperparameters for PPO/GRPO/MT variants are detailed in App.~\ref{hyperparams} and App.~\ref{mtgrpoe}, with additional variants in App.~\ref{llm_judge} and App.~\ref{tipshmax}. We also report training/ablation curves in Figs.~\ref{fig:train_em}, \ref{fig:train_dyn}, and \ref{fig:coeff-combined}. Together, these artifacts enable exact reruns and independent verification of all numbers in Tables~\ref{tab:results_em}--\ref{tab:results_f1}.
+
+
+\bibliography{iclr2026_conference}
+\bibliographystyle{iclr2026_conference}
+
+\clearpage
+\newpage
+
+\appendix
+\section{Datasets}
+
+\subsection{General Question Answering}
+
+\paragraph{Natural Questions (NQ)}
+Natural Questions (NQ) is a benchmark introduced by Google using real, anonymized Google Search queries. For each query, an annotator is shown one Wikipedia page selected from the top five search results and labels a long answer (typically a paragraph) and, when possible, a short answer (one or more spans) or a boolean yes/no. If no valid answer is found, the example is marked NULL. This setup is intended to reflect the natural distribution of user information needs.
+
+The public release includes 307{,}000 training examples, 8{,}000 development examples, and 8{,}000 test examples. Annotators identify a long answer in about 49\% of the examples, and a short span or yes/no in about 36\%. Each instance provides the question, the full Wikipedia page HTML, a list of long-answer candidate regions (HTML bounding boxes) with indices, and the gold annotations. NQ is thus suitable both for reading-comprehension models given the page, and for retrieval-augmented variants (e.g. NQ-Open) that search the whole of Wikipedia.
+
+\paragraph{TriviaQA}
+TriviaQA was released by the University of Washington as a large-scale QA dataset built from trivia and quiz websites. The diversity of question phrasing ensures the dataset challenges models in linguistic variation and evidence reasoning. It is widely used for benchmarking open-domain QA systems.
+
+The dataset includes over 95{,}000 manually authored question–answer pairs and more than 650{,}000 question–answer–evidence triples. For each question, multiple evidence documents (around six on average) are provided; these come from two domains: the Web (retrieved pages) and Wikipedia. Each instance gives the question, gold answer(s), and associated evidence text, enabling evaluation of both retrieval and answer extraction performance.
+
+\paragraph{PopQA}
+PopQA was proposed to evaluate QA systems across both popular and long-tail factual knowledge. It is entity-centric and built from Wikidata triples, with questions generated via relation-specific templates. It includes popularity metadata (monthly Wikipedia page views) to allow evaluation across popularity bands.
+
+PopQA has approximately 14{,}000 English QA pairs. Each instance is created from a subject–relation–object triple, templated into a natural question, and includes the gold answer plus fine-grained metadata: subject/entity IDs, relation type, and Wikipedia page-view counts. This setup supports controlled studies on retrieval bias and factual memorization versus retrieval.
+
+\subsection{Multi-hop Question Answering}
+
+\paragraph{HotpotQA}
+HotpotQA was introduced to assess explainable multi-hop reasoning over text. Unlike single-hop QA, it requires combining evidence across multiple Wikipedia articles and provides sentence-level supporting fact annotations, encouraging models to justify answers via explicit evidence.
+
+HotpotQA includes about 113{,}000 question–answer pairs, including a subset of “comparison” questions (e.g. “Which person was born earlier?”). It is offered in two settings: (i) \emph{distractor}, where each example comes with a fixed candidate set of Wikipedia articles (typically 10: 2 gold + 8 distractors), and (ii) \emph{fullwiki}, where systems must search over the entire Wikipedia. Each sample includes the question, the gold answer, and sentence-level supporting-fact annotations; in the distractor setting, the candidate documents are provided with sentences and titles.
+
+\paragraph{2WikiMultiHopQA}
+2WikiMultiHopQA is a large-scale multihop QA dataset combining unstructured text (Wikipedia) and structured knowledge (Wikidata). In addition to sentence-level supporting facts, it provides an explicit reasoning path via Wikidata triples, enabling evaluation of intermediate reasoning steps and explanations. The dataset uses relation-aware templates and logical rules to ensure genuine multihop questions across various reasoning types (comparison, inference, compositional, bridge-comparison).
+
+The dataset contains about 192{,}606 question–answer pairs (commonly split ~167K / 12.7K / 12.7K for train/dev/test). Each instance follows a HotpotQA-style format (question, candidate contexts, supporting facts) and additionally includes a field \texttt{evidences}: a set of Wikidata triples (subject, relation, object) forming the gold reasoning chain, as well as \texttt{entity\_ids} linking to Wikidata entities. The official evaluation reports metrics on answer accuracy, supporting fact identification, evidence triple prediction, and joint EM/F1 for end-to-end reasoning.
+
+\paragraph{MuSiQue}
+MuSiQue (Multihop Questions via Single-hop Question Composition) was introduced to reduce shortcut learning in multihop QA by constructing questions via linking independent single-hop questions. The answer to one hop becomes necessary as input to the next hop, thus enforcing compositional reasoning. The dataset provides the intermediate single-hop questions, their answers, and supporting paragraphs to allow analysis of decomposition.
+
+The MuSiQue-Ans variant contains about 25{,}000 questions over 2–4 hops, with gold answers and candidate contexts (including distractors). A complementary variant, MuSiQue-Full, adds contrasting unanswerable questions paired with the original ones, resulting in a more stringent evaluation set. Each instance includes the multihop question, the gold answer, candidate passages, and the decomposition into single-hop steps. The dataset is designed to probe compositional reasoning and resist shortcut strategies. 
+
+\paragraph{Bamboogle}
+Bamboogle is a small but challenging dataset of hand-crafted two-hop questions. The authors curated questions for which popular search engines (e.g. Google) fail to return correct answers in top-rank featured snippets, while ensuring that both supporting facts can be found on Wikipedia. Its goal is to stress-test compositional reasoning without exploitable artifacts.
+
+The dataset comprises 125 two-hop questions. Each question requires integrating two supporting facts from Wikipedia to arrive at the answer. In its public release, Bamboogle provides the question text and gold answer (but does not include supporting passages or fact annotations). It serves as a compact but difficult benchmark for multi-hop QA.
+
+
+\clearpage
+\section{Implementation Details}
+% getting sequence probabilities from token probabilities
+
+\subsection{EM computation}\label{em}
+The EM, or exact match metric, is 1 if the submitted answer is exactly equal to any acceptable answer, and 0 otherwise. 
+
+\subsection{F1 computation}\label{f1}
+The F1 metric between a predicted answer and a gold answer is computed as
+
+\begin{equation}
+\text{F1}(\alpha_{\text{pred}}, \alpha_{\text{gold}})
+= \frac{2 \cdot \lvert \alpha_{\text{pred}} \cap \alpha_{\text{gold}} \rvert}
+       {\lvert \alpha_{\text{pred}} \rvert + \lvert \alpha_{\text{gold}} \rvert}.
+\end{equation} 
+
+If there are multiple acceptable answers, we log the maximum F1 score among them \citep{rsearch}.
+
+
+
+\subsection{Hyper-parameters}\label{hyperparams}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Retrieval server configuration}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+topk \,(--topk) & 3 \\
+faiss\_gpu \,(--faiss\_gpu) & True \\
+retrieval\_method & e5 \,(dense) \\
+retrieval\_pooling\_method & mean \\
+retrieval\_query\_max\_length & 256 \\
+retrieval\_use\_fp16 & True \\
+retrieval\_batch\_size \,(--batch\_size) & 512 \\
+max\_content\_tokens \,(--max\_content\_tokens) & 500 \\
+server.host & 0.0.0.0 \\
+server.port & 8000 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Hyperparameter settings for GRPO-family algorithms}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+algorithm.adv\_estimator & grpo \\
+algorithm.gamma & 1.0 \\
+algorithm.lam & 1.0 \\
+algorithm.use\_kl\_in\_reward & False \\
+actor\_rollout\_ref.actor.use\_kl\_loss & True \\
+actor\_rollout\_ref.actor.kl\_loss\_type & low\_var\_kl \\
+actor\_rollout\_ref.actor.kl\_loss\_coef & 0.001 \\
+actor\_rollout\_ref.actor.grad\_clip & 1e-4 \\
+policy\_loss.loss\_mode & vanilla \\
+clip\_ratio & 0.2 \\
+clip\_ratio\_c & 3.0 \\
+loss\_agg\_mode & token-mean \\
+actor\_rollout\_ref.actor.ppo\_mini\_batch\_size & 256 \\
+actor\_rollout\_ref.actor.ppo\_micro\_batch\_size\_per\_gpu & 8 \\
+ppo\_epochs & 1 \\
+shuffle & True \\
+data.train\_batch\_size & 256 \\
+data.val\_batch\_size & 256 \\
+data.max\_prompt\_length & 4096 \\
+data.max\_response\_length & 4096 \\
+data.truncation & error \\
+trainer.total\_epochs & 1 \\
+trainer.critic\_warmup & 0 \\
+actor\_rollout\_ref.actor.optim.lr & 5e-7 \\
+actor\_rollout\_ref.rollout.name & sglang \\
+actor\_rollout\_ref.rollout.max\_model\_len & 15000 \\
+actor\_rollout\_ref.rollout.tensor\_model\_parallel\_size & 1 \\
+actor\_rollout\_ref.rollout.gpu\_memory\_utilization & 0.7 \\
+actor\_rollout\_ref.rollout.n & 5 \\
+actor\_rollout\_ref.rollout.multi\_turn.max\_assistant\_turns & 5 \\
+actor\_rollout\_ref.model.use\_remove\_padding & True \\
+actor\_rollout\_ref.model.enable\_gradient\_checkpointing & True \\
+actor\_rollout\_ref.rollout.enable\_chunked\_prefill & True \\
+VLLM\_USE\_V1 (env) & 0 \\
+actor\_rollout\_ref.actor.fsdp\_config.param\_offload & True \\
+actor\_rollout\_ref.actor.fsdp\_config.optimizer\_offload & True \\
+actor\_rollout\_ref.ref.fsdp\_config.param\_offload & True \\
+actor\_rollout\_ref.nccl\_timeout & 600 \\
+trainer.n\_gpus\_per\_node & 8 \\
+CUDA\_DEVICE\_MAX\_CONNECTIONS (env) & 1 \\
+NCCL\_DEBUG (env) & info \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Hyperparameter settings for PPO-family algorithms}
+\begin{tabular}{ll}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+algorithm.adv\_estimator & gae \\
+algorithm.use\_kl\_in\_reward & False \\
+data.train\_batch\_size & 256 \\
+data.val\_batch\_size & 256 \\
+data.max\_prompt\_length & 4096 \\
+data.max\_response\_length & 4096 \\
+data.filter\_overlong\_prompts & True \\
+data.truncation & error \\
+data.return\_raw\_chat & True \\
+actor\_rollout\_ref.actor.optim.lr & 1e-6 \\
+actor\_rollout\_ref.actor.grad\_clip & 1.0 \\
+actor\_rollout\_ref.actor.ppo\_mini\_batch\_size & 256 \\
+actor\_rollout\_ref.actor.ppo\_micro\_batch\_size\_per\_gpu & 8 \\
+actor\_rollout\_ref.actor.use\_kl\_loss & True \\
+actor\_rollout\_ref.actor.kl\_loss\_coef & 0.001 \\
+actor\_rollout\_ref.actor.kl\_loss\_type & low\_var\_kl \\
+actor\_rollout\_ref.actor.entropy\_coeff & 0 \\
+actor\_rollout\_ref.model.use\_remove\_padding & True \\
+actor\_rollout\_ref.model.enable\_gradient\_checkpointing & True \\
+actor\_rollout\_ref.actor.fsdp\_config.param\_offload & True \\
+actor\_rollout\_ref.actor.fsdp\_config.optimizer\_offload & True \\
+actor\_rollout\_ref.ref.log\_prob\_micro\_batch\_size\_per\_gpu & 8 \\
+actor\_rollout\_ref.ref.fsdp\_config.param\_offload & True \\
+actor\_rollout\_ref.rollout.name & sglang \\
+actor\_rollout\_ref.rollout.max\_model\_len & 15000 \\
+actor\_rollout\_ref.rollout.tensor\_model\_parallel\_size & 1 \\
+actor\_rollout\_ref.rollout.gpu\_memory\_utilization & 0.7 \\
+actor\_rollout\_ref.rollout.n & 1 \\
+actor\_rollout\_ref.rollout.log\_prob\_micro\_batch\_size & 128 \\
+actor\_rollout\_ref.rollout.multi\_turn.max\_assistant\_turns & 5 \\
+critic.ppo\_micro\_batch\_size\_per\_gpu & 8 \\
+reward\_model.reward\_kwargs.score\_source & em \\
+trainer.critic\_warmup & 0 \\
+trainer.n\_gpus\_per\_node & 8 \\
+trainer.nnodes & 1 \\
+trainer.save\_freq & 50 \\
+trainer.test\_freq & 1000 \\
+trainer.log\_val\_generations & 50 \\
+trainer.total\_epochs & 1 \\
+VLLM\_USE\_V1 (env) & 0 \\
+HYDRA\_FULL\_ERROR (env) & 1 \\
+CUDA\_DEVICE\_MAX\_CONNECTIONS (env) & 1 \\
+NCCL\_DEBUG (env) & info \\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+
+\subsection{Multi-turn rule-based reward design}\label{mtr}
+
+\paragraph{Per-segment rule rewards.}
+For each tool-use segment $s \ge 0$ delimited by \texttt{</tool\_response>}, we define a rule-based segment reward as
+\[
+r^{\mathrm{rule}}_{i,s}
+= c_{\mathrm{exec}} \,\mathbb{I}\{\mathcal{E}_{i,s}\}
++ c_{\mathrm{ans}} \,\mathbb{I}\{\mathcal{A}_{i,s}\},
+\]
+where $c_{\mathrm{exec}},c_{\mathrm{ans}}>0$ are fixed coefficients, and the events are
+
+\[
+\mathcal{E}_{i,s} := 
+\Bigl(\texttt{<tool\_call>} \in y_i \Bigr)
+\;\wedge\;
+\Bigl(\text{segment $s$ non-empty}\Bigr)
+\;\wedge\;
+\Bigl(\neg\,\text{segment $s$ starts with ``Error:''}\Bigr),
+\]
+
+\[
+\mathcal{A}_{i,s} := 
+\Bigl(\exists\,a\in\mathcal{A}_{\mathrm{acc}}:\; a \subseteq \text{segment $s$ (lowercased)}\Bigr),
+\]
+with $\mathcal{A}_{\mathrm{acc}}$ the set of acceptable answers from ground truth. At most one presence credit is awarded per segment even if multiple matches occur.
+
+\paragraph{From segments to tokens.}
+Let $s(t)\in\{0,\dots,S-1,-1\}$ denote the segment id of token $t$, obtained by scanning for \texttt{</tool\_response>} boundaries. We map rewards $r^{\mathrm{rule}}_{i,s}$ to tokens via
+\[
+r^{\mathrm{rule}}_{i,t} \;=\;
+\begin{cases}
+r^{\mathrm{rule}}_{i,s}, & t = \max\{u:\, s(u)=s,\, m_u=1\},\\
+0, & \text{otherwise},
+\end{cases}
+\]
+where $m_u\in\{0,1\}$ is the response mask. Segments with $\mathcal{E}_{i,s}=0$ receive no reward.
+
+\paragraph{Implementation notes.}
+(i) Segment boundaries are detected by regex over \texttt{</tool\_response>}, robust to cross-token splits.\,
+(ii) Answer extraction supports list/string fields and lowercases both sides before matching.\,
+(iii) We provide two mapping modes (\texttt{last\_token} / \texttt{distributed}) to suit different credit-shaping preferences; experiments default to last-token placement.
+(iv) We set fixed magnitudes for the two rule components: the \emph{tool-call correctness} reward is \(0.1\) and the \emph{answer presence} reward is \(0.15\) per segment before scaling (\(\kappa\)) and mixing (\(\omega\)). These values are intentionally small so that the (standardized) final outcome reward remains the dominant learning signal.
+
+\subsection{MT-GRPO*}\label{mtgrpoe}
+% algorithm details, credit assignment strategy
+% hyperparams
+\paragraph{Single tool call MT-GRPO}
+Denote a prompt (input state) and its sampled group of trajectories (responses) as \( \{ y_i \}_{i=1}^m \). Let \(R_i\) be the outcome (final) reward of trajectory \(i\), and \(r_i^{(t)}\) be a verifiable turn-level reward at turn \(t\). MT-GRPO assigns turn-level advantages by combining normalized turn rewards and normalized outcome rewards. For a two-turn agent, let  
+\[
+\tilde r_i^{(1)} = \frac{r_i^{(1)} - \mu_{r^{(1)}}}{\sigma_{r^{(1)}} + \varepsilon}, \qquad
+\tilde R_i = \frac{R_i - \mu_R}{\sigma_R + \varepsilon}
+\]  
+and introduce a hyperparameter \(\beta \in [0,1]\). Then define  
+\[
+A_i^{(1)} = \beta\,\tilde r_i^{(1)} + (1-\beta)\,\tilde R_i, 
+\quad A_i^{(2)} = \tilde R_i.
+\]  
+These scalar advantages are broadcast to the token-level in each turn, and the final loss is  
+\begin{align}
+\mathcal{L}_{\mathrm{MT\!-\!GRPO}}(\theta)
+&= - \mathbb{E}_{y \sim \pi_{\mathrm{old}}}\Biggl[ \,
+   \sum_{t \in \text{turn }1}
+   \min\!\bigl(\rho_t A_i^{(1)},\,
+        \mathrm{clip}(\rho_t,1-\epsilon,1+\epsilon) A_i^{(1)}\bigr) \notag\\
+&\qquad\qquad\qquad +
+   \sum_{t \in \text{turn }2}
+   \min\!\bigl(\rho_t A_i^{(2)},\,
+        \mathrm{clip}(\rho_t,1-\epsilon,1+\epsilon) A_i^{(2)}\bigr)
+   \,\Biggr].
+\end{align}
+
+
+Thus MT-GRPO refines credit assignment: the first turn’s policy update is influenced by both a verifiable intermediate reward and the final outcome, while the second turn directly relies on outcome reward. This finer attribution helps stabilize training of multi-turn tool-using agents.  
+
+
+\paragraph{Multiple tool call MT-GRPO.}
+For the general case with $S \ge 1$ tool segments, we extend the same framework by assigning each tool-call segment its own normalized credit. Specifically, for response $i$ and segment $s \ge 0$, we compute the mean reward $\bar r_{i,s}$ over its tokens and apply group-wise standardization across only those responses that include $s$, yielding $\tilde r_{i,s}$. The final (outcome) reward is standardized as before, giving $\tilde R_i$.
+
+The token-level advantage then becomes
+\[
+A_{i,t} \;=\;
+\sum_{s=0}^{S-1} M_{i,s,t}\,\bigl(\lambda_{\text{mid}}\,\tilde r_{i,s}\bigr)
++ \lambda_{\text{final}}\,\tilde R_i,
+\]
+where $M_{i,s,t}$ indicates whether token $t$ belongs to segment $s$. Tokens in the final answer segment ($s=-1$) only receive the outcome reward.
+
+The policy is updated with the same clipped surrogate objective as in the single-call case. This formulation naturally scales to multiple tool calls, with each tool segment contributing its own credit while the outcome reward provides a shared global signal.
+
+
+\subsection{TIPS with History Max}\label{tipshmax}
+
+\paragraph{Motivation and design choices}  
+In the original TIPS formulation, the turn-level shaping reward is simply  
+\[
+\Delta_k = \Phi(S_k') - \Phi(S_k),
+\]  
+i.e.\ the marginal increase of the teacher’s set-marginal log-likelihood over acceptable answers.  However, \(\Delta_k\) may become negative when an intermediate tool invocation temporarily misleads the teacher’s belief, which could discourage exploration.  In contrast, our \emph{history-max} variant defines  
+\[
+\Delta_k^{\rm hmax} = \max\!\bigl(0,\; \max_{j\le k}\Phi(S_j') - \max_{j<k}\Phi(S_j')\bigr),
+\]  
+so we only reward turns that elevate the maximum teacher belief seen so far, never penalizing non-improving but potentially useful steps.
+
+We inject \(I_k = \alpha\,\Delta_k^{\rm hmax}\) at turn boundaries (with \(\alpha > 0\)) via potential-based reward shaping (PBRS).  Under standard episodic assumptions (\(\gamma = 1\)) and when using Monte Carlo returns (\(\lambda = 1\)), the shaped return from any token \(t\) in segment \(k\) becomes:
+\[
+G_t^{(R+I)} = G_t^{(R)} + \sum_{j = k}^K I_j
+= G_t^{(R)} + \alpha \bigl(F_K - F_{k-1}\bigr),
+\]
+where \(F_k = \max_{j\le k}\Phi(S_j')\).  Because the extra term \(\alpha (F_K - F_{k-1})\) is independent of within-segment actions (it depends only on prefix \(F_{k-1}\) and terminal \(F_K\)), it does not affect relative ordering between policies.  Hence, the shaping preserves policy optimality.  
+
+\subsection{LLM as Judge}\label{llm_judge}
+\paragraph{Motivation and design choice.}
+Beyond measuring tool correctness and answer presence in tool response, we also wish to evaluate each segment from the perspective of \emph{process quality}—including query formulation, retrieval focus, and local answer clarity—which are crucial for MT\text{-}GRPO credit assignment. To this end, we introduce a rubric-guided \emph{LLM-as-judge} that provides dense, segment-level process scores complementary to outcome-based and information-shaping signals. To avoid preference mismatch and calibration drift, we instantiate the judge with the \emph{same base model family and size as the policy} (frozen): this aligns inductive biases and tokenization, improves score calibration on the policy’s own outputs, reduces domain-shift across updates, and is compute-efficient. The judge only consumes the (question, \texttt{<tool\_call>}, \texttt{<tool\_response>}) context; no gradients flow through it.
+
+
+% algorithm details, credit assignment strategy
+% hyperparams
+We augment turn-level credit assignment with a rubric-guided \emph{LLM-as-judge} that scores each tool-use segment and injects a process credit into the MT\text{-}GRPO update.
+For a given prompt group $g$, sample $i$, and token positions $t=1,\dots,T$, let segments be indexed by $s\in\{0,\dots,S-1\}$ for tool calls and $s=-1$ for the final non-tool segment. Denote the binary mask $M_{i,s,t}=\mathbb{1}\{s_{i,t}=s\}$ and the set of responses in the group by $\mathcal{G}(g)$.
+For each tool segment $s\ge0$ that \emph{exists} in sample $i$, we present to a judging LLM the user question and the paired block
+$\langle\texttt{<tool\_call>} \cdots \texttt{</tool\_call>},\,\texttt{<tool\_response>} \cdots \texttt{</tool\_response>}\rangle$,
+and request rubric scores over $D$ criteria (e.g., factual correctness, search efficiency, clarity), yielding
+\[
+\mathbf{q}_{i,s}\in[0,1]^D,\qquad
+\mathbf{q}_{i,s}=\big(q^{(1)}_{i,s},\ldots,q^{(D)}_{i,s}\big).
+\]
+We collapse to a scalar per-segment process score via a nonnegative weight vector $\mathbf{w}\in\mathbb{R}^D$,
+\[
+u_{i,s} \;=\; \mathbf{w}^{\!\top}\mathbf{q}_{i,s}, \qquad u_{i,s}\in[0,1],
+\]
+
+In practice, the judging prompt uses a fixed rubric and forces a structured, per-pair rating extraction, and the weights $\mathbf{w}$ are chosen to balance factuality and search efficiency. Groupwise normalization stabilizes scale across prompts and different numbers of tool calls, while masking ensures no auxiliary credit leaks to the final (\(s=-1\)) non-tool segment.
+
+
+\paragraph{Rubrics for judge}
+{\tiny
+\begin{verbatim}
+You are an evaluation assistant. 
+Your goal is to assess how well a large language model, 
+using search tools, answered a user's factual question.
+
+Evaluate each <tool_call>…</tool_call> and its following <tool_response>…</tool_response> pair. 
+For EACH pair, score the following three dimensions on a 0–2 scale (integers):
+
+- factual_correctness:
+  0: incorrect or misleading
+  1: partially correct or incomplete
+  2: fully correct and well-supported
+
+- search_efficiency:
+  0: ineffective or irrelevant search
+  1: somewhat effective but noisy or redundant
+  2: highly effective and focused
+
+- answer_clarity:
+  0: confusing or fails to answer
+  1: understandable but needs clarity or structure
+  2: clear, well-organized, concise
+
+Output requirements:
+First provide reasoning per pair as structured chain-of-thought, citing evidence. 
+Then output ratings in the exact template:
+
+<think>
+Pair 1 reasoning…
+Pair 2 reasoning…
+…
+</think>
+<answer>
+ratings_by_pair=[[r1_cor,r1_eff,r1_clar],[r2_cor,r2_eff,r2_clar],...]
+</answer>
+\end{verbatim}
+}
+\clearpage
+\section{Segment-level PBRS: Definitions and Policy Invariance}
+\label{proof}
+
+\subsection{Token-level MDP and Segmentization}
+\label{sec:token-mdp}
+Consider a finite-horizon episodic MDP
+\begin{equation}
+\label{eq:mdp}
+\mathcal{M}_{\text{tok}}=(\mathcal{S},\mathcal{A},P,R,\gamma,\rho_0,T),
+\end{equation}
+and specialize to the undiscounted case $\gamma=1$.
+A (stochastic) token-level policy $\pi(a\mid s)$ induces trajectories
+$\{(s_t,a_t,r_t)\}_{t=0}^{T}$ with $a_t\sim\pi(\cdot\mid s_t)$ and
+$r_t:=R(s_t,a_t,s_{t+1})$.
+
+The environment declares \emph{segment (turn) boundaries}
+\begin{equation}
+\label{eq:boundaries}
+0=b_0<b_1<\cdots<b_K=T.
+\end{equation}
+The $k$-th segment (turn) is the token-action block
+\begin{equation}
+\label{eq:segment}
+\tau_k := (a_{b_{k-1}},a_{b_{k-1}+1},\dots,a_{b_k-1}) \in \mathcal{A}^{\,b_k-b_{k-1}},
+\end{equation}
+and the boundary states are
+\begin{equation}
+\label{eq:Sk}
+S_k := s_{b_k}\in\mathcal{S}.
+\end{equation}
+Within a turn, the sequence probability induced by the token policy is
+\begin{equation}
+\label{eq:Pi}
+\Pi(\tau_k\mid S_{k-1})=\prod_{t=b_{k-1}}^{b_k-1}\pi(a_t\mid s_t).
+\end{equation}
+
+\subsection{Values and Returns (Undiscounted)}
+\label{sec:values}
+Let $R_t:=R(s_t,a_t,s_{t+1})$. The undiscounted token return from time $t$ is
+\begin{equation}
+\label{eq:return}
+G_t^{(R)} := \sum_{u=t}^{T-1} R_u .
+\end{equation}
+The state-value and action-value functions under $\pi$ are
+\begin{align}
+\label{eq:Vpi}
+V^\pi(s) &:= \mathbb{E}_\pi\!\left[G_t^{(R)} \mid s_t=s\right],\\
+\label{eq:Qpi}
+Q^\pi(s,a) &:= \mathbb{E}_\pi\!\left[G_t^{(R)} \mid s_t=s,\,a_t=a\right].
+\end{align}
+An optimal policy maximizes the start-state value:
+\begin{equation}
+\label{eq:optimal}
+\pi^\star \in \arg\max_\pi \mathbb{E}_{s_0\sim\rho_0}\!\left[V^\pi(s_0)\right].
+\end{equation}
+
+\subsection{Teacher Likelihood Potential and Boundary Shaping}
+\label{sec:potential}
+Let $\mathcal{A}_{\text{acc}}=\{A^{(1)},\dots,A^{(M)}\}$ denote the set of acceptable answers, and let
+\begin{equation}
+\label{eq:L}
+L(s;\mathcal{A}_{\text{acc}}) := \log \sum_{m=1}^M p_{\text{teach}}\!\left(A^{(m)}\mid s\right).
+\end{equation}
+Define the \emph{potential}
+\begin{equation}
+\label{eq:Phi}
+\Phi(s) := L(s;\mathcal{A}_{\text{acc}}).
+\end{equation}
+
+We apply shaping \emph{only at segment boundaries}. For $k=1,\dots,K$, add
+\begin{equation}
+\label{eq:Ik}
+I_k := \alpha\big[\Phi(S_k)-\Phi(S_{k-1})\big]
+\end{equation}
+to the reward on the unique transition that lands in $S_k$, i.e., at time $t=b_k-1$.
+Thus the shaped per-step reward is
+\begin{equation}
+\label{eq:Rtilde}
+\widetilde{R}_t :=
+\begin{cases}
+R_t + I_k, & \text{if } t=b_k-1 \text{ for some } k,\\[2pt]
+R_t, & \text{otherwise.}
+\end{cases}
+\end{equation}
+The corresponding shaped return is
+\begin{equation}
+\label{eq:Gtilde}
+G_t^{(R+I)} := \sum_{u=t}^{T-1} \widetilde{R}_u
+= \sum_{u=t}^{T-1} R_u \;+\; \sum_{j:\,b_j-1\ge t} I_j .
+\end{equation}
+We assume a zero terminal potential
+\begin{equation}
+\label{eq:terminal-zero}
+\Phi(S_K)=0,
+\end{equation}
+which can always be enforced by subtracting a constant from $\Phi$.
+
+\subsection{Turn-constant Shift of Returns (Key Lemma)}
+\label{sec:lemma}
+\textbf{Lemma.}
+Fix any $t$ with $b_{k-1}\le t<b_k$. Under \eqref{eq:Ik} and \eqref{eq:terminal-zero},
+\begin{equation}
+\label{eq:lemma}
+G_t^{(R+I)} \;=\; G_t^{(R)} \;+\; \sum_{j=k}^{K} I_j
+\;=\; G_t^{(R)} \;+\; \alpha\,[\Phi(S_K)-\Phi(S_{k-1})]
+\;=\; G_t^{(R)} \;-\; \alpha\,\Phi(S_{k-1}),
+\end{equation}
+which is a constant with respect to the within-turn token sequence $\tau_k$.
+
+\emph{Proof.}
+Because shaping occurs only at boundaries,
+\begin{equation}
+G_t^{(R+I)} = \sum_{u=t}^{T-1} R_u + \sum_{j:\,b_j-1\ge t} I_j
+= G_t^{(R)} + \sum_{j=k}^{K} I_j.
+\end{equation}
+By \eqref{eq:Ik}, the sum telescopes:
+\begin{equation}
+\sum_{j=k}^{K} I_j
+= \alpha \sum_{j=k}^{K}\!\big[\Phi(S_j)-\Phi(S_{j-1})\big]
+= \alpha\,[\Phi(S_K)-\Phi(S_{k-1})].
+\end{equation}
+Using \eqref{eq:terminal-zero} yields \eqref{eq:lemma}. For fixed $S_{k-1}$, the additive shift does not depend on $\tau_k$. \qed
+
+\subsection{Policy Invariance (Undiscounted Episodic Case)}
+\label{sec:invariance}
+\textbf{Theorem.}
+Under \eqref{eq:Ik} and \eqref{eq:terminal-zero}, for any $s$ and any $a$ taken at a time $t\in[b_{k-1},b_k)$,
+\begin{equation}
+\label{eq:q-shift}
+Q^{\pi}_{R+I}(s,a) \;=\; Q^{\pi}_{R}(s,a) \;-\; \alpha\,\Phi(S_{k-1}).
+\end{equation}
+Consequently, for all $s$,
+\begin{equation}
+\label{eq:argmax}
+\arg\max_{a} Q^{\pi}_{R+I}(s,a) \;=\; \arg\max_{a} Q^{\pi}_{R}(s,a),
+\end{equation}
+and the set of optimal policies is preserved.
+
+\emph{Proof.}
+Taking $\mathbb{E}_\pi[\cdot\mid s_t=s,a_t=a]$ of \eqref{eq:lemma} yields \eqref{eq:q-shift}.
+The additive shift in \eqref{eq:q-shift} is action-independent, hence the argmax in \eqref{eq:argmax} is unchanged.
+Therefore any policy improvement step based on action comparisons (e.g., greedy, advantage-based, or policy-gradient with baselines) is unaffected, preserving optimal policies. \qed
+
+\paragraph{Implementation note.}
+When estimating $G_t$ Monte Carlo within a turn, subtracting the constant $\alpha\,\Phi(S_{k-1})$ (or simply ignoring it) leaves all within-turn action comparisons unchanged, so learning dynamics based on advantages or relative $Q$-values are unaffected by the shaping.
+
+\clearpage
+\section{Sample Rollouts with Heatmaps}
+
+We provide a few rollouts on samples from checkpoints of TIPS and PPO, along with heatmaps which display token-level advantages computed by both critics. Both actors and critics are from checkpoint at step 450. Advantages are z-score normalized before being mapped to the blue-red spectrum. Blue is negative and red is positive.
+
+% heatmaps
+% prompt template
+\begin{figure}[h]
+\begin{center}
+%\framebox[4.0in]{$\;$}
+  \includegraphics[width=\linewidth]{figs/Sample 16644 baseline.pdf}
+\end{center}
+\caption{Sample failed rollout generated with PPO with advantage heatmap}
+  \label{fig:failed_heatmap}
+\end{figure}
+
+\begin{figure}[h]
+\begin{center}
+%\framebox[4.0in]{$\;$}
+  \includegraphics[width=\linewidth]{figs/Sample 16644 info.pdf}
+\end{center}
+\caption{Sample failed rollout generated with TIPS with advantage heatmap}
+  \label{fig:failed_heatmap}
+\end{figure}
+
+
+\begin{figure}[h]
+\begin{center}
+%\framebox[4.0in]{$\;$}
+  \includegraphics[width=\linewidth]{figs/Sample 15630 info.pdf}
+\end{center}
+\caption{Sample successful rollout generated with TIPS with advantage heatmap}
+  \label{fig:failed_heatmap}
+\end{figure}
+
+
+\begin{figure}[h]
+\begin{center}
+%\framebox[4.0in]{$\;$}
+  \includegraphics[width=\linewidth]{figs/Sample 15630 baseline.pdf}
+\end{center}
+\caption{Sample successful rollout generated with PPO with advantage heatmap}
+  \label{fig:failed_heatmap}
+\end{figure}
+% \begin{figure}[h]
+%   \centering
+%   \begin{adjustbox}{max width=\linewidth}
+%     \begin{minipage}{\linewidth}
+%       \begin{subfigure}{0.495\linewidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{figs/7b_coeff.pdf}
+%         \caption{7B}
+%         \label{fig:coeff-7b}
+%       \end{subfigure}\hfill
+%       \begin{subfigure}{0.495\linewidth}
+%         \centering
+%         \includegraphics[width=\linewidth]{figs/3b_coeff.pdf}
+%         \caption{3B}
+%         \label{fig:coeff-3b}
+%       \end{subfigure}
+%     \end{minipage}
+%   \end{adjustbox}
+%   \caption{Coefficient (\(\alpha\)) ablation for 7B (a) and 3B (b). Default \(\alpha{=}2\times10^{-2}\) unless noted. 7B: \(\alpha{=}2\times10^{-2}\) is best and stable; \(\alpha{=}2\times10^{-3}\) collapses; \(\alpha{=}2\times10^{-1}\) underperforms. 3B: \(\alpha{=}2\times10^{-1}\) slightly outperforms the default; \(\alpha{=}2\times10^{-3}\) collapses late.}
+%   \label{fig:coeff-combined}
+% \end{figure}
+
+\section{Other results}
+% ===================== EM TABLE (3B / 7B / 14B) =====================
+\begin{table*}[t]
+\centering
+\caption{\textbf{Exact Match (EM) for 14B, 7B and 3B models.} In-domain: \{NQ, HotpotQA\}. Out-of-domain: \{TriviaQA, PopQA, 2Wiki, MuSiQue, Bamboogle\}. The last column is the average over all 7 tasks.}
+\label{tab:results_em_3b7b14b}
+\begin{tabular}{l|cc|ccccc|c}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{2}{c|}{In-domain} & \multicolumn{5}{c|}{Out-of-domain} & \multirow{2}{*}{Avg} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+& NQ & HotpotQA & TriviaQA & PopQA & 2Wiki & MuSiQue & Bamboogle & \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-14B Instruct}} \\
+\midrule
+PPO     & 44.13 & 39.18 & 64.39 & 43.01 & 31.27 & 16.81 & 43.20 & 40.30 \\
+GRPO    & \textbf{50.43} & 38.28 & 68.87 & \textbf{48.76} & 34.07 & 13.18 & 33.40 & 41.00 \\
+TIPS    & 46.06 & \textbf{43.57} & \textbf{69.33} & 46.74 & \textbf{45.47} & \textbf{19.21} & \textbf{47.60} & \textbf{45.40} \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-7B Instruct}} \\
+\midrule
+PPO     & 41.95 & 34.46 & 63.71 & 43.55 & 32.94 &  8.94 & 35.40 & 37.28 \\
+GRPO    & 37.15 & 26.54 & 56.39 & 37.11 & 19.41 &  7.20 & 16.00 & 28.54 \\
+TIPS    & \textbf{43.38} & \textbf{42.95} & \textbf{64.31} & \textbf{44.52} & \textbf{42.96} & \textbf{17.05} & \textbf{36.80} & \textbf{41.71} \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-3B Instruct}} \\
+\midrule
+PPO     & \textbf{43.80} & 27.12 & 58.28 & \textbf{42.81} & 23.10 &  6.37 &  9.60 & 30.15 \\
+GRPO    & 37.40 & 29.62 & 55.23 & 37.39 & 26.85 &  \textbf{8.73} & \textbf{20.80} & 30.86 \\
+TIPS    & 43.46 & \textbf{31.40} & \textbf{58.80} & 42.76 & \textbf{29.25} & \textbf{8.73} & \textbf{20.80} & \textbf{33.60} \\
+\midrule
+\bottomrule
+\end{tabular}
+\end{table*}
+
+% ===================== F1 TABLE (3B / 7B / 14B) =====================
+\begingroup
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{0.99}
+\small
+\begin{table*}[t]
+\centering
+\caption{\textbf{F1 for 14B, 7B and 3B models.} In-domain: \{NQ, HotpotQA\}. Out-of-domain: \{TriviaQA, PopQA, 2Wiki, MuSiQue, Bamboogle\}. The last column is the average over all 7 tasks.}
+\label{tab:results_f1_3b7b14b}
+\begin{tabular}{l|cc|ccccc|c}
+\toprule
+\multirow{2}{*}{Model} & \multicolumn{2}{c|}{In-domain} & \multicolumn{5}{c|}{Out-of-domain} & \multirow{2}{*}{Avg} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+& NQ & HotpotQA & TriviaQA & PopQA & 2Wiki & MuSiQue & Bamboogle & \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-14B Instruct}} \\
+\midrule
+PPO     & 52.69 & 49.51 & 71.50 & 47.30 & 35.57 & 23.62 & 55.81 & 48.00 \\
+GRPO    & \textbf{59.10} & 49.15 & \textbf{76.08} & \textbf{52.66} & 39.99 & 21.49 & 47.02 & 49.40 \\
+TIPS    & 54.20 & \textbf{54.63} & 76.03 & 50.71 & \textbf{50.57} & \textbf{27.33} & \textbf{58.18} & \textbf{53.10} \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-7B Instruct}} \\
+\midrule
+PPO     & 50.53 & 44.65 & 70.88 & 47.62 & 38.70 & 17.79 & 45.33 & 45.07 \\
+GRPO    & 47.85 & 35.29 & 63.58 & 42.51 & 24.15 & 12.12 & 22.93 & 35.49 \\
+TIPS    & \textbf{53.22} & \textbf{54.66} & \textbf{72.17} & \textbf{49.26} & \textbf{50.64} & \textbf{26.58} & \textbf{52.16} & \textbf{51.24} \\
+\midrule
+\multicolumn{9}{c}{\textbf{Qwen-2.5-3B Instruct}} \\
+\midrule
+PPO     & 51.71 & 36.47 & 65.75 & 46.81 & 28.73 & 12.65 & 19.12 & 37.32 \\
+GRPO    & 47.40 & 39.51 & 63.30 & 43.00 & 33.36 & 14.81 & 28.45 & 38.55 \\
+TIPS    & \textbf{51.77} & \textbf{41.47} & \textbf{66.43} & \textbf{47.43} & \textbf{35.10} & \textbf{15.85} & \textbf{29.82} & \textbf{41.12} \\
+\midrule
+
+\bottomrule
+\end{tabular}
+\end{table*}
+\endgroup
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{Exact Match (EM) for Qwen-2.5-7B Instruct variants.} In-domain: \{NQ, HotpotQA\}. Out-of-domain: \{TriviaQA, PopQA, 2Wiki, MuSiQue, Bamboogle\}. The last column is the average over all 7 tasks.}
+\label{tab:results_em_7b_variants}
+\begin{tabular}{l|cc|ccccc|c}
+\toprule
+\multirow{2}{*}{Model Variant} & \multicolumn{2}{c|}{In-domain} & \multicolumn{5}{c|}{Out-of-domain} & \multirow{2}{*}{Avg} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+& NQ & HotpotQA & TriviaQA & PopQA & 2Wiki & MuSiQue & Bamboogle & \\
+\midrule
+update100 & 40.11 & 37.46 & 61.13 & 41.63 & 36.51 & 13.03 & 34.40 & 37.47 \\
+refresh    & 39.42 & 36.56 & 61.01 & 41.18 & 34.88 & 12.37 & 35.20 & 37.23 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{\textbf{F1 for Qwen-2.5-7B Instruct variants.} In-domain: \{NQ, HotpotQA\}. Out-of-domain: \{TriviaQA, PopQA, 2Wiki, MuSiQue, Bamboogle\}. The last column is the average over all 7 tasks.}
+\label{tab:results_f1_7b_variants}
+\begin{tabular}{l|cc|ccccc|c}
+\toprule
+\multirow{2}{*}{Model Variant} & \multicolumn{2}{c|}{In-domain} & \multicolumn{5}{c|}{Out-of-domain} & \multirow{2}{*}{Avg} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+& NQ & HotpotQA & TriviaQA & PopQA & 2Wiki & MuSiQue & Bamboogle & \\
+\midrule
+update100 & 50.16 & 48.17 & 68.91 & 47.35 & 42.90 & 20.51 & 44.74 & 46.96 \\
+refresh    & 49.49 & 47.02 & 68.82 & 46.80 & 41.10 & 19.24 & 44.05 & 46.36 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\end{document}
